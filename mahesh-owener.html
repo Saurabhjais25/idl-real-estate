@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDL Group Of Company | Premium Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132240;
+    --navy-light: #1e3a5f;
+    --gold: #c9a84c;
+    --gold-light: #e8c96e;
+    --gold-pale: #f5e6c0;
+    --white: #ffffff;
+    --off-white: #f8f6f2;
+    --gray-100: #f1ede6;
+    --gray-200: #e2ddd4;
+    --gray-500: #8a8070;
+    --gray-700: #3d3830;
+    --green: #2d7d46;
+    --green-light: #e8f5ec;
+    --red-light: #fdecea;
+    --red: #c0392b;
+    --shadow-sm: 0 2px 8px rgba(10,22,40,0.08);
+    --shadow-md: 0 8px 24px rgba(10,22,40,0.12);
+    --shadow-lg: 0 16px 48px rgba(10,22,40,0.18);
+    --shadow-gold: 0 8px 32px rgba(201,168,76,0.2);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 24px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    position: fixed; top:0; left:0; right:0; z-index:1000;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width:38px; height:38px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--navy); font-weight:900;
+    font-family:'Playfair Display',serif;
+  }
+  .nav-logo-text {
+    color:var(--white); font-size:13px; font-weight:600; letter-spacing:0.5px;
+  }
+  .nav-logo-text span { display:block; color:var(--gold); font-size:10px; font-weight:400; letter-spacing:1.5px; text-transform:uppercase; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 4px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 13px; font-weight:500;
+    padding: 7px 14px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    cursor: pointer;
+    display: block;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+  .btn-login-nav {
+    background: linear-gradient(135deg,var(--gold),var(--gold-light));
+    color: var(--navy) !important;
+    font-weight:600 !important;
+    padding: 8px 18px !important;
+    border-radius: 8px !important;
+  }
+  .btn-login-nav:hover { opacity:0.9; }
+
+  .hamburger {
+    display:none; flex-direction:column; gap:5px; cursor:pointer;
+    background:none; border:none;
+  }
+  .hamburger span { width:22px; height:2px; background:var(--white); border-radius:2px; transition:0.3s; }
+
+  /* ── PAGES ── */
+  .page { display:none; min-height:100vh; padding-top:64px; }
+  .page.active { display:block; }
+
+  /* ── HOME PAGE ── */
+  .hero-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #0d2847 100%);
+    padding: 28px 2rem;
+    position: relative; overflow:hidden;
+  }
+  .hero-header::before {
+    content:'';
+    position:absolute; top:-60px; right:-60px;
+    width:300px; height:300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-header-inner {
+    max-width:1200px; margin:0 auto;
+    display: flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:16px;
+  }
+  .header-logo-area { display:flex; align-items:center; gap:16px; }
+  .logo-circle {
+    width:64px; height:64px;
+    background: linear-gradient(135deg,var(--gold),var(--gold-light));
+    border-radius: 14px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif;
+    font-size:24px; font-weight:900; color:var(--navy);
+    box-shadow: var(--shadow-gold);
+  }
+  .header-company-name {
+    font-family:'Playfair Display',serif;
+    font-size:22px; font-weight:700; color:var(--white);
+    line-height:1.2;
+  }
+  .header-company-name span {
+    display:block; font-size:11px; font-family:'DM Sans',sans-serif;
+    font-weight:400; color:var(--gold); letter-spacing:2px; text-transform:uppercase; margin-top:2px;
+  }
+  .header-info { display:flex; gap:24px; flex-wrap:wrap; }
+  .header-info-item { display:flex; align-items:center; gap:8px; color:rgba(255,255,255,0.85); font-size:13px; }
+  .header-info-item i { color:var(--gold); font-size:14px; }
+
+  /* Services + Map */
+  .section { padding: 60px 2rem; }
+  .section-inner { max-width:1200px; margin:0 auto; }
+  .section-label {
+    font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:8px;
+  }
+  .section-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(26px,4vw,38px); font-weight:700; color:var(--navy);
+    margin-bottom:32px; line-height:1.2;
+  }
+
+  .services-map-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start;
+  }
+
+  .service-card {
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:24px;
+    box-shadow:var(--shadow-sm);
+    border:1px solid var(--gray-200);
+    display:flex; align-items:flex-start; gap:16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom:16px;
+  }
+  .service-card:last-child { margin-bottom:0; }
+  .service-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+  .service-icon {
+    width:48px; height:48px; min-width:48px;
+    background: linear-gradient(135deg,var(--navy),var(--navy-light));
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold); font-size:20px;
+    box-shadow:0 4px 12px rgba(10,22,40,0.2);
+  }
+  .service-title { font-weight:600; font-size:16px; margin-bottom:4px; }
+  .service-desc { font-size:13px; color:var(--gray-500); line-height:1.5; }
+
+  .map-container {
+    background:var(--white);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow-md);
+    border:1px solid var(--gray-200);
+  }
+  .map-header {
+    padding:14px 18px;
+    background: linear-gradient(90deg,var(--navy),var(--navy-mid));
+    display:flex; align-items:center; gap:10px;
+    color:var(--white); font-size:14px; font-weight:500;
+  }
+  .map-header i { color:var(--gold); }
+  .map-iframe-wrap { position:relative; }
+  .map-iframe-wrap iframe {
+    width:100%; height:280px; border:none; display:block;
+  }
+  .map-open-btn {
+    display:block; padding:12px; text-align:center;
+    background:var(--gold);
+    color:var(--navy); font-weight:600; font-size:13px;
+    text-decoration:none;
+    transition:background 0.2s;
+  }
+  .map-open-btn:hover { background:var(--gold-light); }
+
+  /* Stats */
+  .stats-bg {
+    background: linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);
+    padding:60px 2rem;
+  }
+  .stats-grid {
+    max-width:1200px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  .stat-card {
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(201,168,76,0.2);
+    border-radius:var(--radius);
+    padding:28px 20px;
+    text-align:center;
+    backdrop-filter:blur(4px);
+    transition:transform 0.2s, border-color 0.2s;
+  }
+  .stat-card:hover { transform:translateY(-4px); border-color:rgba(201,168,76,0.5); }
+  .stat-number {
+    font-family:'Playfair Display',serif;
+    font-size:42px; font-weight:900;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+    line-height:1;
+  }
+  .stat-plus { font-size:28px; }
+  .stat-label { color:rgba(255,255,255,0.7); font-size:13px; margin-top:8px; font-weight:500; }
+  .stat-icon { color:rgba(201,168,76,0.4); font-size:28px; margin-bottom:12px; }
+
+  /* Recent Properties */
+  .props-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+
+  .prop-card {
+    background:var(--white);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow-sm);
+    border:1px solid var(--gray-200);
+    transition:transform 0.25s, box-shadow 0.25s;
+  }
+  .prop-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+  .prop-img {
+    height:200px; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#1e3a5f,#0a1628);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .prop-img img { width:100%; height:100%; object-fit:cover; }
+  .prop-img-placeholder {
+    color:rgba(255,255,255,0.3); font-size:48px;
+  }
+  .prop-status {
+    position:absolute; top:12px; right:12px;
+    padding:4px 10px; border-radius:20px;
+    font-size:11px; font-weight:600; letter-spacing:0.5px;
+  }
+  .status-available { background:#e8f5ec; color:#2d7d46; }
+  .status-sold { background:#fdecea; color:#c0392b; }
+  .status-construction { background:#fff8e1; color:#e67e22; }
+  .prop-type-badge {
+    position:absolute; top:12px; left:12px;
+    background:rgba(10,22,40,0.85);
+    color:var(--gold); font-size:11px; font-weight:600;
+    padding:4px 10px; border-radius:20px; letter-spacing:0.5px;
+    backdrop-filter:blur(4px);
+  }
+  .prop-body { padding:18px; }
+  .prop-name { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; margin-bottom:4px; }
+  .prop-location { color:var(--gray-500); font-size:13px; display:flex; align-items:center; gap:4px; margin-bottom:12px; }
+  .prop-price { font-size:20px; font-weight:700; color:var(--navy); margin-bottom:12px; }
+  .prop-price span { font-size:13px; color:var(--gray-500); font-weight:400; }
+  .prop-features {
+    display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;
+  }
+  .feat-tag {
+    background:var(--gray-100); color:var(--gray-700);
+    font-size:11px; padding:3px 9px; border-radius:20px; font-weight:500;
+  }
+  .prop-meta { font-size:12px; color:var(--gray-500); }
+  .prop-actions { display:flex; gap:8px; padding:0 18px 18px; }
+  .btn { 
+    padding:9px 18px; border-radius:var(--radius-sm); border:none;
+    font-size:13px; font-weight:600; cursor:pointer;
+    transition:all 0.2s; font-family:'DM Sans',sans-serif;
+  }
+  .btn-primary { background:linear-gradient(135deg,var(--navy),var(--navy-light)); color:var(--white); }
+  .btn-primary:hover { opacity:0.88; transform:translateY(-1px); }
+  .btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:var(--navy); }
+  .btn-gold:hover { opacity:0.9; transform:translateY(-1px); }
+  .btn-outline { background:none; border:1.5px solid var(--navy-light); color:var(--navy); }
+  .btn-outline:hover { background:var(--navy); color:var(--white); }
+  .btn-danger { background:var(--red-light); color:var(--red); border:1.5px solid #f5c6c2; }
+  .btn-danger:hover { background:var(--red); color:white; }
+  .btn-sm { padding:6px 12px; font-size:12px; }
+  .btn-full { width:100%; }
+
+  /* Owner Profile */
+  .owner-section { background:var(--off-white); }
+  .owner-grid {
+    display:grid; grid-template-columns:280px 1fr; gap:40px; align-items:start;
+  }
+  .owner-card {
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:var(--shadow-md);
+    text-align:center;
+    border:1px solid var(--gray-200);
+  }
+  .owner-img-bg {
+    height:140px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-light));
+  }
+  .owner-avatar {
+    width:88px; height:88px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    margin:-44px auto 0;
+    border:4px solid var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif;
+    font-size:32px; font-weight:700; color:var(--navy);
+    position:relative; z-index:1;
+    box-shadow:var(--shadow-md);
+  }
+  .owner-card-body { padding:16px 20px 24px; }
+  .owner-name { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; }
+  .owner-title { color:var(--gold); font-size:12px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:16px; margin-top:4px; }
+  .owner-contact-row {
+    display:flex; align-items:center; gap:10px;
+    padding:10px 0; border-bottom:1px solid var(--gray-100);
+    font-size:13px;
+  }
+  .owner-contact-row:last-child { border-bottom:none; }
+  .owner-contact-row i { color:var(--gold); width:16px; }
+
+  .owner-about { }
+  .owner-rera {
+    display:inline-flex; align-items:center; gap:8px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-light));
+    color:var(--gold-light); padding:8px 16px; border-radius:8px;
+    font-size:12px; font-weight:600; letter-spacing:1px;
+    margin-bottom:20px;
+  }
+  .expertise-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+  .expertise-item {
+    background:var(--white);
+    border:1px solid var(--gray-200);
+    border-radius:var(--radius-sm);
+    padding:14px; text-align:center;
+    box-shadow:var(--shadow-sm);
+  }
+  .expertise-item i { color:var(--gold); font-size:22px; margin-bottom:6px; }
+  .expertise-item p { font-size:12px; color:var(--gray-700); font-weight:500; }
+
+  .about-text { color:var(--gray-700); font-size:14px; line-height:1.8; }
+
+  /* Social */
+  .social-section {
+    background:linear-gradient(135deg,var(--navy) 0%,#0d2847 100%);
+    padding:48px 2rem; text-align:center;
+  }
+  .social-title { color:var(--white); font-family:'Playfair Display',serif; font-size:28px; font-weight:700; margin-bottom:8px; }
+  .social-subtitle { color:rgba(255,255,255,0.6); font-size:14px; margin-bottom:32px; }
+  .social-links { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+  .social-btn {
+    display:flex; align-items:center; gap:12px;
+    padding:14px 28px; border-radius:var(--radius-sm);
+    text-decoration:none; font-weight:600; font-size:14px;
+    transition:all 0.25s;
+    border:1.5px solid rgba(255,255,255,0.1);
+  }
+  .social-btn:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.3); }
+  .social-btn i { font-size:20px; }
+  .social-ig { background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045); color:white; }
+  .social-fb { background:#1877f2; color:white; }
+  .social-wa { background:#25d366; color:white; }
+
+  /* ── AVAILABLE PLOTS PAGE ── */
+  .page-hero {
+    background:linear-gradient(135deg,var(--navy),var(--navy-mid));
+    padding:48px 2rem;
+  }
+  .page-hero-inner { max-width:1200px; margin:0 auto; }
+  .page-hero h1 { font-family:'Playfair Display',serif; font-size:36px; font-weight:700; color:var(--white); }
+  .page-hero p { color:rgba(255,255,255,0.6); font-size:14px; margin-top:6px; }
+
+  .page-content { padding:40px 2rem; max-width:1200px; margin:0 auto; }
+
+  .filter-bar {
+    display:flex; flex-wrap:wrap; gap:12px; margin-bottom:32px; align-items:center;
+  }
+  .filter-select {
+    padding:9px 14px; border-radius:var(--radius-sm);
+    border:1.5px solid var(--gray-200);
+    background:var(--white); font-family:'DM Sans',sans-serif;
+    font-size:13px; color:var(--navy); cursor:pointer;
+    outline:none;
+  }
+  .filter-select:focus { border-color:var(--navy-light); }
+
+  .owner-action-bar {
+    display:none; /* shown only to owner */
+    background:linear-gradient(90deg,var(--navy),var(--navy-mid));
+    border-radius:var(--radius);
+    padding:16px 20px; margin-bottom:24px;
+    align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  }
+  .owner-action-bar.visible { display:flex; }
+  .owner-bar-text { color:var(--white); font-size:14px; font-weight:500; }
+  .owner-bar-text span { color:var(--gold); }
+
+  .props-grid-4 { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:24px; }
+
+  /* ── CLIENTS PAGE ── */
+  .clients-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:24px; }
+  .client-card {
+    background:var(--white);
+    border-radius:var(--radius);
+    padding:24px;
+    box-shadow:var(--shadow-sm);
+    border:1px solid var(--gray-200);
+    text-align:center;
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .client-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+  .client-avatar {
+    width:72px; height:72px; border-radius:50%; margin:0 auto 14px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif; font-size:26px; font-weight:700;
+    color:var(--white); box-shadow:var(--shadow-md);
+  }
+  .client-name { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; margin-bottom:4px; }
+  .client-plot { color:var(--gold); font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; }
+  .client-history { font-size:13px; color:var(--gray-700); line-height:1.6; margin-bottom:10px; }
+  .client-note {
+    background:var(--gray-100); border-radius:8px; padding:10px 12px;
+    font-size:12px; color:var(--gray-500); font-style:italic; text-align:left;
+  }
+
+  /* ── LOGIN ── */
+  .login-overlay {
+    display:none; position:fixed; inset:0; z-index:2000;
+    background:rgba(10,22,40,0.85); backdrop-filter:blur(4px);
+    align-items:center; justify-content:center;
+  }
+  .login-overlay.open { display:flex; }
+  .login-box {
+    background:var(--white); border-radius:var(--radius-lg);
+    padding:40px 36px; width:100%; max-width:400px; margin:0 16px;
+    box-shadow:var(--shadow-lg);
+    position:relative;
+    animation:slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+  .login-close {
+    position:absolute; top:16px; right:16px;
+    background:var(--gray-100); border:none; width:32px; height:32px;
+    border-radius:50%; cursor:pointer; font-size:14px; color:var(--gray-700);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .login-close:hover { background:var(--gray-200); }
+  .login-logo {
+    width:56px; height:56px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-light));
+    border-radius:14px; margin:0 auto 20px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif; font-size:22px; font-weight:900; color:var(--gold);
+  }
+  .login-title { font-family:'Playfair Display',serif; font-size:24px; font-weight:700; text-align:center; margin-bottom:4px; }
+  .login-sub { text-align:center; color:var(--gray-500); font-size:13px; margin-bottom:28px; }
+  .form-group { margin-bottom:18px; }
+  .form-label { font-size:12px; font-weight:600; color:var(--navy); letter-spacing:0.5px; display:block; margin-bottom:6px; }
+  .form-input {
+    width:100%; padding:11px 14px;
+    border:1.5px solid var(--gray-200); border-radius:var(--radius-sm);
+    font-family:'DM Sans',sans-serif; font-size:14px; color:var(--navy);
+    outline:none; transition:border-color 0.2s;
+    background:var(--off-white);
+  }
+  .form-input:focus { border-color:var(--navy-light); background:var(--white); }
+  .login-error { color:var(--red); font-size:12px; margin-top:-10px; margin-bottom:14px; display:none; }
+  .login-error.show { display:block; }
+
+  /* ── ADD PROPERTY MODAL ── */
+  .modal-overlay {
+    display:none; position:fixed; inset:0; z-index:2000;
+    background:rgba(10,22,40,0.85); backdrop-filter:blur(4px);
+    align-items:flex-start; justify-content:center;
+    padding:80px 16px 40px; overflow-y:auto;
+  }
+  .modal-overlay.open { display:flex; }
+  .modal-box {
+    background:var(--white); border-radius:var(--radius-lg);
+    padding:36px; width:100%; max-width:600px;
+    box-shadow:var(--shadow-lg);
+    position:relative;
+    animation:slideUp 0.3s ease;
+  }
+  .modal-title { font-family:'Playfair Display',serif; font-size:24px; font-weight:700; margin-bottom:24px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-textarea {
+    width:100%; padding:11px 14px;
+    border:1.5px solid var(--gray-200); border-radius:var(--radius-sm);
+    font-family:'DM Sans',sans-serif; font-size:14px; color:var(--navy);
+    outline:none; resize:vertical; min-height:80px;
+    background:var(--off-white);
+  }
+  .form-textarea:focus { border-color:var(--navy-light); background:var(--white); }
+  .form-select {
+    width:100%; padding:11px 14px;
+    border:1.5px solid var(--gray-200); border-radius:var(--radius-sm);
+    font-family:'DM Sans',sans-serif; font-size:14px; color:var(--navy);
+    background:var(--off-white); outline:none; cursor:pointer;
+  }
+  .form-select:focus { border-color:var(--navy-light); }
+  .upload-area {
+    border:2px dashed var(--gray-200); border-radius:var(--radius-sm);
+    padding:24px; text-align:center; cursor:pointer;
+    transition:border-color 0.2s, background 0.2s;
+    position:relative;
+  }
+  .upload-area:hover { border-color:var(--navy-light); background:var(--gray-100); }
+  .upload-area input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+  .upload-icon { color:var(--gray-500); font-size:28px; margin-bottom:8px; }
+  .upload-text { font-size:13px; color:var(--gray-500); }
+  .features-checkboxes { display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+  .feat-check { display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; }
+  .feat-check input { accent-color:var(--navy); }
+
+  /* ── SOLD-OUT PAGE ── */
+  .sold-banner {
+    background:linear-gradient(135deg,#c0392b,#922b21);
+    color:white; padding:12px 20px; border-radius:var(--radius-sm);
+    display:flex; align-items:center; gap:10px; margin-bottom:28px;
+    font-size:14px; font-weight:500;
+  }
+
+  /* TOAST */
+  .toast {
+    position:fixed; bottom:24px; right:24px; z-index:9999;
+    background:var(--navy); color:var(--white);
+    padding:14px 20px; border-radius:var(--radius-sm);
+    font-size:14px; display:flex; align-items:center; gap:10px;
+    box-shadow:var(--shadow-lg);
+    transform:translateY(80px); opacity:0;
+    transition:all 0.3s;
+  }
+  .toast.show { transform:none; opacity:1; }
+  .toast i { color:var(--gold); }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align:center; padding:64px 20px;
+    color:var(--gray-500);
+  }
+  .empty-state i { font-size:48px; margin-bottom:16px; color:var(--gray-200); }
+  .empty-state h3 { font-size:18px; color:var(--navy); margin-bottom:8px; }
+  .empty-state p { font-size:14px; }
+
+  /* OWNER BADGE */
+  .owner-badge {
+    display:none; /* shown when logged in */
+    position:fixed; bottom:24px; left:24px; z-index:999;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:var(--navy); padding:10px 18px; border-radius:var(--radius-sm);
+    font-size:13px; font-weight:700;
+    box-shadow:var(--shadow-gold);
+    align-items:center; gap:8px; cursor:pointer;
+  }
+  .owner-badge.visible { display:flex; }
+
+  /* MOBILE */
+  @media(max-width:900px) {
+    .stats-grid { grid-template-columns:repeat(2,1fr); }
+    .props-grid { grid-template-columns:1fr 1fr; }
+    .services-map-grid { grid-template-columns:1fr; }
+    .owner-grid { grid-template-columns:1fr; }
+    .owner-card { max-width:320px; margin:0 auto; }
+  }
+  @media(max-width:640px) {
+    .hamburger { display:flex; }
+    .nav-links {
+      position:fixed; top:64px; left:0; right:0;
+      background:var(--navy); flex-direction:column; padding:12px;
+      display:none; border-bottom:1px solid rgba(201,168,76,0.2);
+      z-index:999;
+    }
+    .nav-links.open { display:flex; }
+    .nav-links a { padding:12px 16px; border-radius:8px; }
+    .props-grid { grid-template-columns:1fr; }
+    .form-row { grid-template-columns:1fr; }
+    .stats-grid { grid-template-columns:1fr 1fr; }
+    .expertise-grid { grid-template-columns:1fr; }
+    .hero-header-inner { flex-direction:column; }
+    .header-info { gap:12px; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+  .animate-in { animation:fadeIn 0.4s ease forwards; }
+
+  .divider { 
+    height:1px; background:linear-gradient(90deg,transparent,var(--gray-200),transparent);
+    margin:0;
+  }
+
+  /* WHATSAPP FLOAT */
+  .whatsapp-float {
+    position:fixed; bottom:80px; right:24px; z-index:998;
+    width:52px; height:52px; border-radius:50%;
+    background:#25d366; color:white;
+    display:flex; align-items:center; justify-content:center;
+    font-size:26px; box-shadow:0 4px 16px rgba(37,211,102,0.5);
+    text-decoration:none;
+    transition:transform 0.2s;
+  }
+  .whatsapp-float:hover { transform:scale(1.1); }
+
+  .section-alt { background:var(--gray-100); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="nav-logo-icon">I</div>
+    <div class="nav-logo-text">IDL Group
+      <span>Since 2000</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home');closeMenu()" class="active" id="nav-home">Dashboard</a></li>
+    <li><a onclick="showPage('plots');closeMenu()" id="nav-plots">Available Plots</a></li>
+    <li><a onclick="showPage('sold');closeMenu()" id="nav-sold">Sold-Out</a></li>
+    <li><a onclick="showPage('clients');closeMenu()" id="nav-clients">Client Details</a></li>
+    <li><a onclick="toggleLogin()" class="btn-login-nav" id="nav-login">Owner Login</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- OWNER BADGE -->
+<div class="owner-badge" id="ownerBadge" onclick="ownerLogout()">
+  <i class="fas fa-crown"></i> Owner Mode · Logout
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/918329889240" target="_blank" class="whatsapp-float" title="WhatsApp Us">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- S1: HEADER BAR -->
+  <div class="hero-header">
+    <div class="hero-header-inner">
+      <div class="header-logo-area">
+        <div class="logo-circle">I</div>
+        <div>
+          <div class="header-company-name">IDL Group Of Company
+            <span>Real Estate Excellence · Since 2000</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-info">
+        <div class="header-info-item"><i class="fas fa-envelope"></i> idlbuildcon21@gmail.com</div>
+        <div class="header-info-item"><i class="fas fa-phone"></i> +91 83298 89240</div>
+        <div class="header-info-item"><i class="fas fa-clock"></i> Mon–Sat: 9AM – 7PM</div>
+        <div class="header-info-item"><i class="fas fa-map-marker-alt"></i> Nagpur, Maharashtra</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: SERVICES + MAP -->
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-label">What We Offer</div>
+      <div class="section-title">Premium Real Estate<br>Services</div>
+      <div class="services-map-grid">
+        <div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-home"></i></div>
+            <div>
+              <div class="service-title">Property Buying</div>
+              <div class="service-desc">Find your dream property with expert guidance. We visit sites daily and offer 0% interest EMI options.</div>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-tags"></i></div>
+            <div>
+              <div class="service-title">Property Selling</div>
+              <div class="service-desc">Maximize your property value with our 200+ executive network across Nagpur and surrounding areas.</div>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+            <div>
+              <div class="service-title">Investment Consulting</div>
+              <div class="service-desc">Smart investment strategies tailored to your goals. Bank financed properties available with easy paperwork.</div>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-car"></i></div>
+            <div>
+              <div class="service-title">Daily Site Visits</div>
+              <div class="service-desc">We personally take you to plot sites daily. Transparent, honest, and no hidden costs.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="map-container">
+            <div class="map-header"><i class="fas fa-map-marker-alt"></i> Our Office Location – Nagpur</div>
+            <div class="map-iframe-wrap">
+              <iframe src="https://maps.google.com/maps?q=Unthkhana+Gate+Medical+Square+Nagpur&output=embed" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <a href="https://maps.app.goo.gl/8MwWKLdFR3jLBEqv6" target="_blank" class="map-open-btn"><i class="fas fa-external-link-alt"></i> &nbsp;Open in Google Maps — Opp. Unthkhana Gate, Medical Square, Nagpur</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- S3: STATS -->
+  <div class="stats-bg">
+    <div class="section-label" style="color:var(--gold-light);text-align:center;margin-bottom:6px;">Our Track Record</div>
+    <div style="font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,32px);font-weight:700;color:white;text-align:center;margin-bottom:36px;">Company Overview</div>
+    <div class="stats-grid">
+      <div class="stat-card animate-in">
+        <div class="stat-icon"><i class="fas fa-award"></i></div>
+        <div class="stat-number">25<span class="stat-plus">+</span></div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-card animate-in" style="animation-delay:0.1s">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-number" id="clientCountStat">0</div>
+        <div class="stat-label">Happy Clients Served</div>
+      </div>
+      <div class="stat-card animate-in" style="animation-delay:0.2s">
+        <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+        <div class="stat-number">200<span class="stat-plus">+</span></div>
+        <div class="stat-label">Skilled Executives</div>
+      </div>
+      <div class="stat-card animate-in" style="animation-delay:0.3s">
+        <div class="stat-icon"><i class="fas fa-building"></i></div>
+        <div class="stat-number" id="projectCountStat">0</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4: RECENT PROPERTIES -->
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-label">Latest Listings</div>
+      <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        Recent Properties
+        <button class="btn btn-outline btn-sm" onclick="showPage('plots')">View All <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="props-grid" id="recentProps"></div>
+    </div>
+  </div>
+
+  <!-- S5: OWNER PROFILE -->
+  <div class="section section-alt owner-section">
+    <div class="section-inner">
+      <div class="section-label">Meet Our Expert</div>
+      <div class="section-title">Owner Profile</div>
+      <div class="owner-grid">
+        <div class="owner-card">
+          <div class="owner-img-bg"></div>
+          <div class="owner-avatar">M</div>
+          <div class="owner-card-body">
+            <div class="owner-name">Mahesh Gupta</div>
+            <div class="owner-title">Co-Director, IDL Buildcon</div>
+            <div class="owner-contact-row"><i class="fas fa-phone"></i> +91 83298 89240</div>
+            <div class="owner-contact-row"><i class="fas fa-envelope"></i> mg3583105@gmail.com</div>
+            <div class="owner-contact-row"><i class="fas fa-certificate"></i> RERA: A50500046925</div>
+          </div>
+        </div>
+        <div class="owner-about">
+          <div class="owner-rera"><i class="fas fa-shield-alt"></i> RERA Certified: A50500046925</div>
+          <p class="about-text">With over <strong>6+ years of experience</strong> in the real estate industry, Mahesh Gupta has successfully closed <strong>100+ deals</strong>, delivering trusted and result-driven services to clients across Nagpur and Maharashtra.</p>
+          <br>
+          <p class="about-text">He believes in <em>honesty, transparency, and long-term relationships</em> — ensuring every client gets the best value for their investment. His approach combines market expertise with personalized service.</p>
+          <div class="expertise-grid">
+            <div class="expertise-item">
+              <i class="fas fa-home"></i>
+              <p>Residential Properties</p>
+            </div>
+            <div class="expertise-item">
+              <i class="fas fa-store"></i>
+              <p>Commercial Properties</p>
+            </div>
+            <div class="expertise-item">
+              <i class="fas fa-chart-line"></i>
+              <p>Investment Consulting</p>
+            </div>
+            <div class="expertise-item">
+              <i class="fas fa-handshake"></i>
+              <p>Buying & Selling</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6: SOCIAL MEDIA -->
+  <div class="social-section">
+    <div class="social-title">Connect With Us</div>
+    <div class="social-subtitle">Stay updated on the latest properties and real estate news</div>
+    <div class="social-links">
+      <a href="https://www.instagram.com/maheshgupta1648" target="_blank" class="social-btn social-ig"><i class="fab fa-instagram"></i> Follow on Instagram</a>
+      <a href="https://www.facebook.com/share/1Hg11Bx4RD/" target="_blank" class="social-btn social-fb"><i class="fab fa-facebook"></i> Like on Facebook</a>
+      <a href="https://wa.me/918329889240" target="_blank" class="social-btn social-wa"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+    </div>
+    <div style="margin-top:36px;color:rgba(255,255,255,0.3);font-size:12px;">© 2025 IDL Group Of Company · RAH Corporation · All Rights Reserved</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     AVAILABLE PLOTS PAGE
+══════════════════════════════════════ -->
+<div id="page-plots" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="section-label" style="color:var(--gold-light)">Browse Listings</div>
+      <h1>Available Properties</h1>
+      <p>Explore our curated collection of premium plots, flats, villas and commercial spaces</p>
+    </div>
+  </div>
+  <div class="page-content">
+    <!-- Owner action bar -->
+    <div class="owner-action-bar" id="ownerActionBar">
+      <div class="owner-bar-text"><i class="fas fa-crown" style="color:var(--gold)"></i> &nbsp;<span>Owner Mode Active</span> — Manage your property listings below</div>
+      <button class="btn btn-gold" onclick="openAddModal()"><i class="fas fa-plus"></i> &nbsp;Add New Property</button>
+    </div>
+    <!-- Filters -->
+    <div class="filter-bar">
+      <select class="filter-select" id="filterType" onchange="renderPlots()">
+        <option value="">All Types</option>
+        <option value="Flat">Flat</option>
+        <option value="Villa">Villa</option>
+        <option value="Plot">Plot</option>
+        <option value="Commercial">Commercial</option>
+      </select>
+      <select class="filter-select" id="filterStatus" onchange="renderPlots()">
+        <option value="">All Status</option>
+        <option value="Ready to Move">Ready to Move</option>
+        <option value="Under Construction">Under Construction</option>
+      </select>
+      <select class="filter-select" id="filterSort" onchange="renderPlots()">
+        <option value="newest">Newest First</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+    <div class="props-grid-4" id="plotsGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SOLD-OUT PAGE
+══════════════════════════════════════ -->
+<div id="page-sold" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,#7b241c,#a93226)">
+    <div class="page-hero-inner">
+      <div class="section-label" style="color:#f5b7b1">Sold Properties</div>
+      <h1>Sold-Out Properties</h1>
+      <p>Closed deals — testament to our trusted service and successful transactions</p>
+    </div>
+  </div>
+  <div class="page-content">
+    <div class="sold-banner"><i class="fas fa-check-circle"></i> These properties have been successfully sold. Contact us for similar listings!</div>
+    <div class="owner-action-bar" id="ownerActionBarSold" style="margin-bottom:24px;">
+      <div class="owner-bar-text"><i class="fas fa-crown" style="color:var(--gold)"></i> &nbsp;<span>Owner Mode</span> — You can delete sold entries</div>
+    </div>
+    <div class="props-grid-4" id="soldGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CLIENT DETAILS PAGE
+══════════════════════════════════════ -->
+<div id="page-clients" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,#0d6b3a,#145a32)">
+    <div class="page-hero-inner">
+      <div class="section-label" style="color:#a9dfbf">Our Clients</div>
+      <h1>Client Details</h1>
+      <p>Our trusted clients who chose IDL Group for their property needs</p>
+    </div>
+  </div>
+  <div class="page-content">
+    <div class="clients-grid" id="clientsGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LOGIN MODAL
+══════════════════════════════════════ -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <button class="login-close" onclick="toggleLogin()"><i class="fas fa-times"></i></button>
+    <div class="login-logo">I</div>
+    <div class="login-title">Owner Login</div>
+    <div class="login-sub">Enter your credentials to access the owner dashboard</div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input type="tel" class="form-input" id="loginPhone" placeholder="Enter phone number">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" id="loginPass" placeholder="Enter password">
+    </div>
+    <div class="login-error" id="loginError">Invalid phone number or password. Please try again.</div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()">Login to Dashboard</button>
+    <p style="text-align:center;margin-top:14px;font-size:12px;color:var(--gray-500)">Demo credentials: Phone: 8329889240 &nbsp;|&nbsp; Pass: idl2024</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADD/EDIT PROPERTY MODAL
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="propertyModal">
+  <div class="modal-box">
+    <button class="login-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-title" id="modalTitle">Add New Property</div>
+    <input type="hidden" id="editPropId">
+    <div class="form-group">
+      <label class="form-label">Upload Photos/Videos</label>
+      <div class="upload-area">
+        <input type="file" id="propImages" accept="image/*,video/*" multiple onchange="handleImgUpload(event)">
+        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+        <div class="upload-text">Click to upload photos or videos<br><small>JPG, PNG, MP4 accepted</small></div>
+      </div>
+      <div id="imgPreviewArea" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Property Name</label>
+        <input type="text" class="form-input" id="propName" placeholder="e.g. Green Valley Villa">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-select" id="propType">
+          <option>Flat</option><option>Villa</option><option>Plot</option><option>Commercial</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Location</label>
+        <input type="text" class="form-input" id="propLocation" placeholder="e.g. Wardha Road, Nagpur">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Size</label>
+        <input type="text" class="form-input" id="propSize" placeholder="e.g. 1200 sq ft">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Price (₹)</label>
+        <input type="text" class="form-input" id="propPrice" placeholder="e.g. 45 Lakhs">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select class="form-select" id="propStatus">
+          <option>Ready to Move</option><option>Under Construction</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Features</label>
+      <div class="features-checkboxes">
+        <label class="feat-check"><input type="checkbox" value="Parking"> Parking</label>
+        <label class="feat-check"><input type="checkbox" value="Gym"> Gym</label>
+        <label class="feat-check"><input type="checkbox" value="Swimming Pool"> Swimming Pool</label>
+        <label class="feat-check"><input type="checkbox" value="Security"> 24/7 Security</label>
+        <label class="feat-check"><input type="checkbox" value="Power Backup"> Power Backup</label>
+        <label class="feat-check"><input type="checkbox" value="Lift"> Lift</label>
+        <label class="feat-check"><input type="checkbox" value="Garden"> Garden</label>
+        <label class="feat-check"><input type="checkbox" value="CCTV"> CCTV</label>
+        <label class="feat-check"><input type="checkbox" value="Club House"> Club House</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description (optional)</label>
+      <textarea class="form-textarea" id="propDesc" placeholder="Brief description about the property..."></textarea>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:8px;">
+      <button class="btn btn-primary" onclick="saveProp()" style="flex:1">Save Property</button>
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ────────────────────────────────────────────────────────────────
+let isOwner = false;
+let editingId = null;
+
+const AVATAR_COLORS = ['#0a1628','#1e3a5f','#2d7d46','#c9a84c','#7b241c','#1a5276','#512e5f'];
+
+let properties = [
+  {
+    id:1, name:"Prestige Green Valley Villa", type:"Villa", location:"Wardha Road, Nagpur",
+    size:"2400 sq ft", price:"₹85 Lakhs", status:"Ready to Move",
+    features:["Parking","Gym","Swimming Pool","Security","Garden"],
+    desc:"Luxurious 3BHK villa with modern amenities and panoramic views.",
+    imgColor:"#1e3a5f", sold:false, addedAt:Date.now()-10000
+  },
+  {
+    id:2, name:"IDL Heights Apartment", type:"Flat", location:"Manish Nagar, Nagpur",
+    size:"1150 sq ft", price:"₹38 Lakhs", status:"Ready to Move",
+    features:["Parking","Lift","Security","Power Backup","CCTV"],
+    desc:"Spacious 2BHK flat in a prime locality with all modern facilities.",
+    imgColor:"#145a32", sold:false, addedAt:Date.now()-8000
+  },
+  {
+    id:3, name:"Smart Commercial Hub", type:"Commercial", location:"Ring Road, Nagpur",
+    size:"850 sq ft", price:"₹55 Lakhs", status:"Under Construction",
+    features:["Parking","CCTV","Power Backup","Lift"],
+    desc:"Prime commercial space in a high-footfall area. Great investment opportunity.",
+    imgColor:"#7b241c", sold:false, addedAt:Date.now()-6000
+  },
+  {
+    id:4, name:"Sunrise Plot Sector-7", type:"Plot", location:"Katol Road, Nagpur",
+    size:"1800 sq yards", price:"₹22 Lakhs", status:"Ready to Move",
+    features:["Parking","Security","Garden"],
+    desc:"Clear title DTCP approved plot in fast developing area.",
+    imgColor:"#512e5f", sold:false, addedAt:Date.now()-4000
+  },
+  {
+    id:5, name:"RAH Residency Tower", type:"Flat", location:"Sadar, Nagpur",
+    size:"980 sq ft", price:"₹32 Lakhs", status:"Under Construction",
+    features:["Parking","Lift","Gym","Club House"],
+    desc:"Under construction premium project with early-bird pricing.",
+    imgColor:"#0d6b3a", sold:false, addedAt:Date.now()-2000
+  },
+  {
+    id:6, name:"Heritage Bungalow", type:"Villa", location:"Civil Lines, Nagpur",
+    size:"3200 sq ft", price:"₹1.2 Cr", status:"Ready to Move",
+    features:["Parking","Garden","Security","CCTV","Power Backup"],
+    desc:"Classic bungalow in prestigious Civil Lines area. Must-see property.",
+    imgColor:"#c9a84c", sold:true, addedAt:Date.now()-50000
+  },
+  {
+    id:7, name:"Metro View Flat 4B", type:"Flat", location:"Dharampeth, Nagpur",
+    size:"1050 sq ft", price:"₹42 Lakhs", status:"Ready to Move",
+    features:["Parking","Lift","Security"],
+    desc:"Sold to Mr. Sharma family. Premium 2BHK near metro corridor.",
+    imgColor:"#1a5276", sold:true, addedAt:Date.now()-60000
+  }
+];
+
+let clients = [
+  { id:1, name:"Rajesh Sharma", plot:"2BHK Flat – 1050 sq ft", history:"Bought Metro View Flat 4B in Civil Lines. Referred 2 clients.", note:"Very happy with purchase. Prefers email communication.", color:0 },
+  { id:2, name:"Priya & Rohit Verma", plot:"Villa – 2400 sq ft", history:"Purchased Green Valley Villa, Wardha Road. EMI plan availed.", note:"First-time homebuyers. Required assistance with bank loan.", color:1 },
+  { id:3, name:"Anil Dubey", plot:"Commercial – 850 sq ft", history:"Invested in commercial space on Ring Road. Repeat client.", note:"Looking for more commercial investment opportunities.", color:2 },
+  { id:4, name:"Sunita Agarwal", plot:"Plot – 1800 sq yards", history:"Purchased plot in Katol Road sector for future development.", note:"Planning to build residential complex. Will reconnect in 2025.", color:3 },
+  { id:5, name:"Mohammad Farouk", plot:"2BHK Flat – 1150 sq ft", history:"IDL Heights Apartment buyer. Referred by Rajesh Sharma.", note:"Quick decision maker. Prefers WhatsApp for updates.", color:4 },
+  { id:6, name:"Kavita & Suresh Joshi", plot:"3BHK Flat – 1350 sq ft", history:"Bought property via bank financing. Smooth process.", note:"Happy with post-sale support and documentation help.", color:5 },
+];
+
+let nextId = 10;
+
+// ── UTILS ────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+function formatPrice(p){ return p; }
+
+function getStatusClass(s){
+  if(s==='Ready to Move') return 'status-available';
+  if(s==='Sold') return 'status-sold';
+  return 'status-construction';
+}
+
+// ── RENDER PROPERTY CARD ─────────────────────────────────────────────────
+function renderPropCard(prop, showOwnerButtons=false, isSoldPage=false){
+  const feats = (prop.features||[]).slice(0,3).map(f=>`<span class="feat-tag">${f}</span>`).join('');
+  const imgContent = prop.imgData 
+    ? `<img src="${prop.imgData}" alt="${prop.name}" style="width:100%;height:100%;object-fit:cover">`
+    : `<div class="prop-img-placeholder"><i class="fas fa-building"></i></div>`;
+
+  let ownerBtns = '';
+  if(showOwnerButtons && !isSoldPage){
+    ownerBtns = `
+      <div class="prop-actions">
+        <button class="btn btn-outline btn-sm" onclick="editProp(${prop.id})"><i class="fas fa-edit"></i> Edit</button>
+        <button class="btn btn-gold btn-sm" onclick="moveSold(${prop.id})"><i class="fas fa-check"></i> Sold</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteProp(${prop.id})"><i class="fas fa-trash"></i></button>
+      </div>`;
+  } else if(showOwnerButtons && isSoldPage){
+    ownerBtns = `
+      <div class="prop-actions">
+        <button class="btn btn-danger btn-sm" onclick="deletePropSold(${prop.id})"><i class="fas fa-trash"></i> Delete Entry</button>
+      </div>`;
+  }
+
+  return `
+    <div class="prop-card" id="propcard-${prop.id}">
+      <div class="prop-img" style="background:${prop.imgColor||'#1e3a5f'}">
+        ${imgContent}
+        <span class="prop-type-badge">${prop.type}</span>
+        <span class="prop-status ${isSoldPage?'status-sold':getStatusClass(prop.status)}">${isSoldPage?'SOLD':prop.status}</span>
+      </div>
+      <div class="prop-body">
+        <div class="prop-name">${prop.name}</div>
+        <div class="prop-location"><i class="fas fa-map-marker-alt"></i> ${prop.location}</div>
+        <div class="prop-price">${prop.price} <span>· ${prop.size}</span></div>
+        <div class="prop-features">${feats}</div>
+        <div class="prop-meta">${prop.desc||''}</div>
+      </div>
+      ${ownerBtns}
+    </div>`;
+}
+
+// ── RENDER PAGES ─────────────────────────────────────────────────────────
+function renderRecentProps(){
+  const container = document.getElementById('recentProps');
+  const avail = properties.filter(p=>!p.sold).slice(-3).reverse();
+  container.innerHTML = avail.map(p=>renderPropCard(p,false)).join('');
+}
+
+function renderPlots(){
+  const container = document.getElementById('plotsGrid');
+  const typeF = document.getElementById('filterType').value;
+  const statusF = document.getElementById('filterStatus').value;
+  const sortF = document.getElementById('filterSort').value;
+
+  let list = properties.filter(p=>!p.sold);
+  if(typeF) list = list.filter(p=>p.type===typeF);
+  if(statusF) list = list.filter(p=>p.status===statusF);
+  if(sortF==='newest') list.sort((a,b)=>b.addedAt-a.addedAt);
+  else if(sortF==='price-asc') list.sort((a,b)=>parseFloat(a.price.replace(/[^\d.]/g,''))-parseFloat(b.price.replace(/[^\d.]/g,'')));
+  else list.sort((a,b)=>parseFloat(b.price.replace(/[^\d.]/g,''))-parseFloat(a.price.replace(/[^\d.]/g,'')));
+
+  if(!list.length){
+    container.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i class="fas fa-home"></i><h3>No Properties Found</h3><p>Try adjusting your filters</p></div>`;
+    return;
+  }
+  container.innerHTML = list.map(p=>renderPropCard(p,isOwner,false)).join('');
+}
+
+function renderSold(){
+  const container = document.getElementById('soldGrid');
+  const list = properties.filter(p=>p.sold);
+  if(!list.length){
+    container.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i class="fas fa-check-circle"></i><h3>No Sold Properties Yet</h3><p>Sold properties will appear here</p></div>`;
+    return;
+  }
+  container.innerHTML = list.map(p=>renderPropCard(p,isOwner,true)).join('');
+}
+
+function renderClients(){
+  const container = document.getElementById('clientsGrid');
+  container.innerHTML = clients.map(c=>{
+    const initials = c.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const bg = AVATAR_COLORS[c.color%AVATAR_COLORS.length];
+    return `
+      <div class="client-card">
+        <div class="client-avatar" style="background:${bg}">${initials}</div>
+        <div class="client-name">${c.name}</div>
+        <div class="client-plot"><i class="fas fa-home"></i> ${c.plot}</div>
+        <div class="client-history">${c.history}</div>
+        <div class="client-note"><i class="fas fa-sticky-note"></i> ${c.note}</div>
+      </div>`;
+  }).join('');
+}
+
+function updateStatCount(){
+  const clientCount = clients.length;
+  const projectCount = properties.length;
+  document.getElementById('clientCountStat').innerHTML = clientCount+'<span class="stat-plus">+</span>';
+  document.getElementById('projectCountStat').innerHTML = projectCount+'<span class="stat-plus">+</span>';
+}
+
+// ── NAVIGATION ───────────────────────────────────────────────────────────
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+  window.scrollTo(0,0);
+
+  if(name==='plots') renderPlots();
+  if(name==='sold') renderSold();
+  if(name==='clients') renderClients();
+  if(name==='home'){ renderRecentProps(); updateStatCount(); }
+}
+
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// ── LOGIN ─────────────────────────────────────────────────────────────────
+function toggleLogin(){
+  if(isOwner){ ownerLogout(); return; }
+  document.getElementById('loginOverlay').classList.toggle('open');
+  document.getElementById('loginError').classList.remove('show');
+}
+
+function doLogin(){
+  const ph = document.getElementById('loginPhone').value.trim();
+  const ps = document.getElementById('loginPass').value.trim();
+  if((ph==='8329889240'||ph==='+918329889240') && ps==='idl2024'){
+    isOwner = true;
+    document.getElementById('loginOverlay').classList.remove('open');
+    document.getElementById('nav-login').textContent = 'Owner ✓';
+    document.getElementById('ownerBadge').classList.add('visible');
+    document.querySelectorAll('.owner-action-bar').forEach(b=>b.classList.add('visible'));
+    showToast('🎉 Welcome back! Owner mode activated.');
+    renderPlots(); renderSold(); renderRecentProps();
+  } else {
+    document.getElementById('loginError').classList.add('show');
+  }
+}
+
+function ownerLogout(){
+  isOwner = false;
+  document.getElementById('nav-login').textContent = 'Owner Login';
+  document.getElementById('ownerBadge').classList.remove('visible');
+  document.querySelectorAll('.owner-action-bar').forEach(b=>b.classList.remove('visible'));
+  showToast('Logged out successfully.');
+  renderPlots(); renderSold();
+}
+
+// ── PROPERTY CRUD ─────────────────────────────────────────────────────────
+function openAddModal(){
+  editingId = null;
+  document.getElementById('modalTitle').textContent = 'Add New Property';
+  document.getElementById('editPropId').value = '';
+  document.getElementById('propName').value = '';
+  document.getElementById('propLocation').value = '';
+  document.getElementById('propSize').value = '';
+  document.getElementById('propPrice').value = '';
+  document.getElementById('propDesc').value = '';
+  document.getElementById('propType').value = 'Flat';
+  document.getElementById('propStatus').value = 'Ready to Move';
+  document.getElementById('imgPreviewArea').innerHTML = '';
+  document.querySelectorAll('.features-checkboxes input').forEach(i=>i.checked=false);
+  document.getElementById('propertyModal').classList.add('open');
+}
+
+function editProp(id){
+  const p = properties.find(x=>x.id===id);
+  if(!p) return;
+  editingId = id;
+  document.getElementById('modalTitle').textContent = 'Edit Property';
+  document.getElementById('editPropId').value = id;
+  document.getElementById('propName').value = p.name;
+  document.getElementById('propLocation').value = p.location;
+  document.getElementById('propSize').value = p.size;
+  document.getElementById('propPrice').value = p.price;
+  document.getElementById('propDesc').value = p.desc||'';
+  document.getElementById('propType').value = p.type;
+  document.getElementById('propStatus').value = p.status;
+  document.getElementById('imgPreviewArea').innerHTML = p.imgData ? `<img src="${p.imgData}" style="height:60px;border-radius:6px">` : '';
+  document.querySelectorAll('.features-checkboxes input').forEach(i=>{
+    i.checked = (p.features||[]).includes(i.value);
+  });
+  document.getElementById('propertyModal').classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('propertyModal').classList.remove('open');
+}
+
+function handleImgUpload(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('imgPreviewArea').innerHTML = `<img src="${ev.target.result}" style="height:60px;border-radius:6px;border:1.5px solid var(--gray-200)">`;
+    window._uploadedImg = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveProp(){
+  const name = document.getElementById('propName').value.trim();
+  const loc = document.getElementById('propLocation').value.trim();
+  const size = document.getElementById('propSize').value.trim();
+  const price = document.getElementById('propPrice').value.trim();
+  if(!name||!loc||!size||!price){ showToast('⚠ Please fill in all required fields'); return; }
+
+  const feats = [...document.querySelectorAll('.features-checkboxes input:checked')].map(i=>i.value);
+  const colors = ['#1e3a5f','#145a32','#7b241c','#512e5f','#0d6b3a','#c9a84c','#1a5276'];
+
+  if(editingId){
+    const idx = properties.findIndex(p=>p.id===editingId);
+    properties[idx] = { ...properties[idx],
+      name, location:loc, size, price, type:document.getElementById('propType').value,
+      status:document.getElementById('propStatus').value,
+      desc:document.getElementById('propDesc').value,
+      features:feats,
+      imgData: window._uploadedImg || properties[idx].imgData
+    };
+    showToast('✅ Property updated successfully!');
+  } else {
+    properties.push({
+      id:nextId++, name, location:loc, size, price,
+      type:document.getElementById('propType').value,
+      status:document.getElementById('propStatus').value,
+      desc:document.getElementById('propDesc').value,
+      features:feats, imgData: window._uploadedImg||null,
+      imgColor:colors[Math.floor(Math.random()*colors.length)],
+      sold:false, addedAt:Date.now()
+    });
+    showToast('✅ Property added successfully!');
+  }
+
+  window._uploadedImg = null;
+  closeModal();
+  renderPlots(); renderRecentProps(); updateStatCount();
+}
+
+function deleteProp(id){
+  if(!confirm('Delete this property permanently?')) return;
+  properties = properties.filter(p=>p.id!==id);
+  renderPlots(); renderRecentProps(); updateStatCount();
+  showToast('Property deleted.');
+}
+
+function deletePropSold(id){
+  if(!confirm('Remove this sold entry?')) return;
+  properties = properties.filter(p=>p.id!==id);
+  renderSold(); updateStatCount();
+  showToast('Sold entry removed.');
+}
+
+function moveSold(id){
+  const p = properties.find(x=>x.id===id);
+  if(!p) return;
+  p.sold = true;
+  renderPlots(); renderSold(); renderRecentProps();
+  showToast(`"${p.name}" moved to Sold-Out!`);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+renderRecentProps();
+renderClients();
+updateStatCount();
+
+// Close overlays on outside click
+document.getElementById('loginOverlay').addEventListener('click', function(e){
+  if(e.target===this) this.classList.remove('open');
+});
+document.getElementById('propertyModal').addEventListener('click', function(e){
+  if(e.target===this) this.classList.remove('open');
+});
+</script>
+</body>
+</html>
