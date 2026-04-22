@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDL Group | Premium 3D Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --ink: #07111f;
+  --deep: #0c1c30;
+  --mid: #132843;
+  --steel: #1f3d5c;
+  --gold: #c8a94b;
+  --gold2: #e8cc78;
+  --gold3: #f5e5ab;
+  --cream: #fdf6e8;
+  --white: #ffffff;
+  --glass: rgba(255,255,255,0.06);
+  --glass2: rgba(255,255,255,0.12);
+  --border: rgba(200,169,75,0.25);
+  --shadow3d: 0 20px 60px rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.3);
+  --shadow-gold: 0 0 40px rgba(200,169,75,0.3);
+  --r: 18px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--ink);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  position: fixed; top:0; left:0; z-index:99999;
+  pointer-events: none;
+}
+.cursor-dot {
+  width:8px; height:8px; border-radius:50%;
+  background: var(--gold);
+  position:absolute; transform:translate(-50%,-50%);
+  transition: width 0.15s, height 0.15s;
+}
+.cursor-ring {
+  width:36px; height:36px; border-radius:50%;
+  border:1.5px solid rgba(200,169,75,0.6);
+  position:absolute; transform:translate(-50%,-50%);
+  transition: transform 0.08s ease, width 0.2s, height 0.2s, border-color 0.2s;
+}
+body:hover .cursor-dot { width:8px; height:8px; }
+
+/* ── NAVBAR ── */
+.navbar {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  height:68px;
+  background: rgba(7,17,31,0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 3rem;
+  display:flex; align-items:center; justify-content:space-between;
+  transform-style: preserve-3d;
+}
+.navbar::after {
+  content:'';
+  position:absolute; bottom:-2px; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity:0.5;
+}
+.nav-brand {
+  display:flex; align-items:center; gap:12px; text-decoration:none; cursor:pointer;
+}
+.nav-cube {
+  width:42px; height:42px;
+  transform-style:preserve-3d;
+  animation: rotateCube 8s linear infinite;
+  position:relative;
+}
+@keyframes rotateCube {
+  0%{transform:rotateX(0) rotateY(0)}
+  100%{transform:rotateX(360deg) rotateY(360deg)}
+}
+.cube-face {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px; font-weight:800; color:var(--ink);
+  border-radius:6px;
+  backface-visibility:hidden;
+}
+.face-front  { background:linear-gradient(135deg,var(--gold),var(--gold2)); transform:translateZ(21px); }
+.face-back   { background:linear-gradient(135deg,var(--gold2),var(--gold)); transform:rotateY(180deg) translateZ(21px); }
+.face-left   { background:linear-gradient(135deg,#a07c2a,var(--gold)); transform:rotateY(-90deg) translateZ(21px); }
+.face-right  { background:linear-gradient(135deg,var(--gold),#a07c2a); transform:rotateY(90deg) translateZ(21px); }
+.face-top    { background:linear-gradient(135deg,var(--gold2),var(--gold3)); transform:rotateX(90deg) translateZ(21px); }
+.face-bottom { background:linear-gradient(135deg,#8a6a20,var(--gold)); transform:rotateX(-90deg) translateZ(21px); }
+
+.brand-text { line-height:1.2; }
+.brand-name { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; color:var(--white); }
+.brand-since { font-size:10px; color:var(--gold); letter-spacing:2.5px; text-transform:uppercase; font-weight:500; }
+
+.nav-links { display:flex; gap:4px; list-style:none; align-items:center; }
+.nav-links a {
+  color:rgba(255,255,255,0.65);
+  text-decoration:none; font-size:13px; font-weight:500;
+  padding:7px 15px; border-radius:8px;
+  cursor:pointer; transition:all 0.25s;
+  position:relative; display:block;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:3px; left:50%; right:50%;
+  height:1px; background:var(--gold); transition:all 0.3s;
+}
+.nav-links a:hover, .nav-links a.active {
+  color:var(--gold);
+  background:rgba(200,169,75,0.08);
+}
+.nav-links a:hover::after, .nav-links a.active::after { left:15%; right:15%; }
+.nav-login-btn {
+  background:linear-gradient(135deg,var(--gold),var(--gold2)) !important;
+  color:var(--ink) !important;
+  font-weight:700 !important;
+  box-shadow: 0 4px 20px rgba(200,169,75,0.4) !important;
+  transform-style:preserve-3d;
+}
+.nav-login-btn::before {
+  content:''; position:absolute; inset:0; border-radius:8px;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  transform:translateZ(-4px);
+  filter:brightness(0.7);
+}
+.hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; }
+.hamburger span { width:22px; height:2px; background:var(--white); border-radius:2px; }
+
+/* ── PAGES ── */
+.page { display:none; min-height:100vh; padding-top:68px; }
+.page.active { display:block; }
+
+/* ══════════════ 3D HERO ══════════════ */
+.hero-3d {
+  position:relative; height:520px; overflow:hidden;
+  background: var(--ink);
+  perspective: 1200px;
+}
+.hero-bg-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(200,169,75,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,169,75,0.05) 1px, transparent 1px);
+  background-size:60px 60px;
+  transform: perspective(800px) rotateX(60deg) scale(2.5) translateY(40%);
+  opacity:0.6;
+}
+.hero-glow {
+  position:absolute; top:50%; left:50%;
+  width:800px; height:400px;
+  background: radial-gradient(ellipse, rgba(200,169,75,0.08) 0%, transparent 70%);
+  transform:translate(-50%,-50%);
+}
+.hero-content {
+  position:relative; z-index:10;
+  max-width:1200px; margin:0 auto;
+  padding:60px 3rem 40px;
+  display:flex; align-items:center; justify-content:space-between; gap:40px;
+  height:100%;
+}
+.hero-left { flex:1; }
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(200,169,75,0.1); border:1px solid var(--border);
+  color:var(--gold); font-size:11px; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; padding:6px 14px; border-radius:20px; margin-bottom:20px;
+}
+.hero-eyebrow::before {
+  content:''; width:6px; height:6px; border-radius:50%; background:var(--gold);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+.hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,6vw,72px); font-weight:800;
+  line-height:1.0; margin-bottom:16px;
+  transform-style:preserve-3d;
+}
+.hero-title .line1 { display:block; color:var(--white); }
+.hero-title .line2 {
+  display:block;
+  background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold3));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  text-shadow:none;
+}
+.hero-subtitle {
+  color:rgba(255,255,255,0.55); font-size:14px; line-height:1.8; max-width:420px; margin-bottom:28px;
+}
+.hero-cta { display:flex; gap:14px; flex-wrap:wrap; }
+.btn-3d {
+  position:relative; padding:13px 28px;
+  font-family:'Outfit',sans-serif; font-size:14px; font-weight:600;
+  border:none; border-radius:10px; cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform 0.15s, box-shadow 0.15s;
+}
+.btn-3d::after {
+  content:''; position:absolute; inset:0; border-radius:10px;
+  transform:translateZ(-6px);
+  transition:transform 0.15s;
+}
+.btn-3d:hover { transform:translateY(-3px) translateZ(4px); }
+.btn-3d:active { transform:translateY(1px) translateZ(0); }
+.btn-gold-3d {
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--ink);
+  box-shadow:0 8px 24px rgba(200,169,75,0.4), 0 2px 0 #8a6a20;
+}
+.btn-gold-3d::after { background:#8a6a20; }
+.btn-ghost-3d {
+  background:rgba(255,255,255,0.06);
+  color:var(--white); border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 8px 24px rgba(0,0,0,0.3), 0 2px 0 rgba(0,0,0,0.5);
+}
+.btn-ghost-3d::after { background:rgba(0,0,0,0.4); }
+
+.hero-right { width:340px; flex-shrink:0; }
+.hero-card-3d {
+  background:linear-gradient(135deg,rgba(31,61,92,0.8),rgba(19,40,67,0.9));
+  border:1px solid var(--border);
+  border-radius:20px; padding:28px;
+  transform: perspective(800px) rotateY(-15deg) rotateX(5deg);
+  box-shadow: var(--shadow3d), inset 0 1px 0 rgba(255,255,255,0.1);
+  backdrop-filter:blur(16px);
+  transition:transform 0.4s ease;
+  position:relative; overflow:hidden;
+}
+.hero-card-3d::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,169,75,0.6),transparent);
+}
+.hero-card-3d:hover { transform:perspective(800px) rotateY(-8deg) rotateX(2deg); }
+.info-row {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.info-row:last-child { border-bottom:none; }
+.info-icon {
+  width:38px; height:38px; border-radius:10px; flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex; align-items:center; justify-content:center;
+  color:var(--ink); font-size:15px;
+  box-shadow:0 4px 12px rgba(200,169,75,0.3);
+}
+.info-label { font-size:10px; color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; }
+.info-val { font-size:13px; font-weight:500; color:var(--white); }
+
+/* ══════════════ STATS BELT ══════════════ */
+.stats-belt {
+  padding:60px 3rem;
+  background:linear-gradient(135deg,var(--deep),var(--mid));
+  position:relative; overflow:hidden;
+}
+.stats-belt::before {
+  content:''; position:absolute; inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8a94b' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.stats-inner { max-width:1100px; margin:0 auto; }
+.stats-label { text-align:center; color:var(--gold); font-size:11px; letter-spacing:3px; text-transform:uppercase; margin-bottom:6px; }
+.stats-heading { text-align:center; font-family:'Cormorant Garamond',serif; font-size:clamp(24px,3vw,36px); font-weight:700; margin-bottom:40px; color:var(--white); }
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.stat-3d {
+  position:relative;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius:var(--r); padding:28px 20px; text-align:center;
+  transform-style:preserve-3d;
+  transition:transform 0.3s, box-shadow 0.3s;
+  cursor:default;
+}
+.stat-3d::before {
+  content:''; position:absolute; inset:0; border-radius:var(--r);
+  background:linear-gradient(135deg,rgba(200,169,75,0.06),transparent);
+  pointer-events:none;
+}
+.stat-3d::after {
+  content:''; position:absolute; bottom:-6px; left:10%; right:10%; height:6px;
+  background:rgba(0,0,0,0.4); border-radius:0 0 10px 10px; filter:blur(4px);
+}
+.stat-3d:hover {
+  transform:translateY(-8px) perspective(600px) rotateX(5deg);
+  box-shadow:0 24px 48px rgba(0,0,0,0.5), 0 0 30px rgba(200,169,75,0.15);
+}
+.stat-ico { font-size:28px; color:var(--gold); margin-bottom:12px; opacity:0.8; }
+.stat-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px; font-weight:800; line-height:1;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.stat-unit { font-size:28px; }
+.stat-lbl { color:rgba(255,255,255,0.55); font-size:12px; margin-top:8px; font-weight:500; letter-spacing:0.5px; }
+
+/* ══════════════ SERVICES + MAP ══════════════ */
+.section-3d { padding:80px 3rem; }
+.s-inner { max-width:1200px; margin:0 auto; }
+.section-eyebrow { color:var(--gold); font-size:11px; letter-spacing:3px; text-transform:uppercase; margin-bottom:8px; }
+.section-h {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,4vw,44px); font-weight:700; color:var(--white);
+  margin-bottom:40px; line-height:1.15;
+}
+
+.srv-map-grid { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start; }
+
+.srv-item {
+  display:flex; gap:18px; align-items:flex-start;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:16px; padding:22px;
+  margin-bottom:14px;
+  transform-style:preserve-3d;
+  transition:transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  position:relative; overflow:hidden;
+}
+.srv-item::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:linear-gradient(180deg,var(--gold),transparent);
+  border-radius:3px 0 0 3px;
+  opacity:0; transition:opacity 0.3s;
+}
+.srv-item:hover { transform:perspective(600px) rotateY(-4deg) translateX(4px); border-color:var(--border); box-shadow:8px 8px 32px rgba(0,0,0,0.4); }
+.srv-item:hover::before { opacity:1; }
+.srv-ico-wrap {
+  width:52px; height:52px; min-width:52px; border-radius:14px;
+  background:linear-gradient(135deg,var(--steel),var(--mid));
+  border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--gold); font-size:22px;
+  box-shadow:4px 4px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+  transform:translateZ(4px);
+}
+.srv-title { font-weight:600; font-size:15px; margin-bottom:5px; }
+.srv-desc { font-size:13px; color:rgba(255,255,255,0.5); line-height:1.6; }
+
+/* MAP CARD */
+.map-3d-wrap {
+  border-radius:20px; overflow:hidden;
+  border:1px solid var(--border);
+  transform: perspective(900px) rotateY(10deg) rotateX(3deg);
+  box-shadow: var(--shadow3d);
+  transition:transform 0.4s;
+  background:var(--deep);
+}
+.map-3d-wrap:hover { transform:perspective(900px) rotateY(4deg) rotateX(1deg); }
+.map-top-bar {
+  padding:14px 18px; background:linear-gradient(90deg,var(--mid),var(--steel));
+  display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--border);
+}
+.map-dot { width:10px; height:10px; border-radius:50%; }
+.map-dot-r { background:#ff5f56; } .map-dot-y { background:#febc2e; } .map-dot-g { background:#28c840; }
+.map-location-txt { margin-left:8px; font-size:13px; color:rgba(255,255,255,0.7); display:flex; align-items:center; gap:6px; }
+.map-iframe-box iframe { width:100%; height:260px; border:none; display:block; filter:saturate(0.6) brightness(0.8); }
+.map-open-link {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:13px; background:linear-gradient(90deg,var(--gold),var(--gold2));
+  color:var(--ink); font-weight:700; font-size:13px; text-decoration:none;
+  transition:opacity 0.2s;
+}
+.map-open-link:hover { opacity:0.88; }
+
+/* ══════════════ PROPERTIES SECTION ══════════════ */
+.dark-bg { background:linear-gradient(180deg,var(--ink),var(--deep)); }
+
+.prop-card-3d {
+  background:linear-gradient(145deg,rgba(19,40,67,0.9),rgba(12,28,48,0.95));
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:20px; overflow:hidden;
+  transform-style:preserve-3d;
+  transition:transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s;
+  position:relative;
+}
+.prop-card-3d::after {
+  content:''; position:absolute; bottom:-8px; left:5%; right:5%; height:20px;
+  background:rgba(0,0,0,0.5); border-radius:50%; filter:blur(10px);
+  transition:opacity 0.35s;
+}
+.prop-card-3d:hover {
+  transform:perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-10px) translateZ(8px);
+  box-shadow:20px 30px 60px rgba(0,0,0,0.6), 0 0 40px rgba(200,169,75,0.1);
+}
+
+.prop-img-3d {
+  height:200px; position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.prop-img-3d img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; }
+.prop-card-3d:hover .prop-img-3d img { transform:scale(1.06); }
+.prop-img-placeholder-3d {
+  font-size:52px; color:rgba(255,255,255,0.15);
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.prop-img-placeholder-3d span { font-size:13px; letter-spacing:1px; color:rgba(255,255,255,0.2); font-family:'Outfit',sans-serif; }
+.prop-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(7,17,31,0.85) 100%);
+}
+.prop-badge {
+  position:absolute; top:14px; left:14px;
+  background:rgba(7,17,31,0.8); backdrop-filter:blur(8px);
+  color:var(--gold); font-size:10px; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; padding:5px 12px; border-radius:20px;
+  border:1px solid var(--border);
+}
+.prop-status-badge {
+  position:absolute; top:14px; right:14px;
+  padding:5px 12px; border-radius:20px; font-size:10px; font-weight:700; letter-spacing:0.5px;
+  backdrop-filter:blur(8px);
+}
+.s-avail { background:rgba(40,180,80,0.2); color:#5ddd8b; border:1px solid rgba(40,180,80,0.3); }
+.s-cons  { background:rgba(255,170,0,0.2); color:#ffcc44; border:1px solid rgba(255,170,0,0.3); }
+.s-sold  { background:rgba(200,50,50,0.2); color:#ff7070; border:1px solid rgba(200,50,50,0.3); }
+
+.prop-body-3d { padding:20px; }
+.prop-name-3d { font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:700; margin-bottom:5px; }
+.prop-loc-3d { color:rgba(255,255,255,0.45); font-size:12px; display:flex; align-items:center; gap:5px; margin-bottom:14px; }
+.prop-price-3d {
+  font-size:22px; font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  margin-bottom:12px;
+}
+.prop-size-3d { font-size:12px; color:rgba(255,255,255,0.4); margin-left:6px; -webkit-text-fill-color:rgba(255,255,255,0.4); }
+.prop-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+.prop-tag {
+  background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.6);
+  border:1px solid rgba(255,255,255,0.08);
+  font-size:10px; padding:4px 10px; border-radius:20px; font-weight:500;
+}
+.prop-actions-3d { display:flex; gap:8px; padding:0 20px 20px; flex-wrap:wrap; }
+
+.btn-sm-3d {
+  padding:7px 14px; border-radius:8px; border:none;
+  font-family:'Outfit',sans-serif; font-size:12px; font-weight:600; cursor:pointer;
+  transform-style:preserve-3d; transition:transform 0.15s, box-shadow 0.15s;
+  position:relative;
+}
+.btn-sm-3d:hover { transform:translateY(-2px); }
+.btn-sm-3d:active { transform:translateY(1px); }
+.bsm-edit { background:rgba(255,255,255,0.08); color:var(--white); border:1px solid rgba(255,255,255,0.12); }
+.bsm-sold { background:rgba(200,169,75,0.15); color:var(--gold); border:1px solid var(--border); }
+.bsm-del  { background:rgba(200,50,50,0.12); color:#ff7070; border:1px solid rgba(200,50,50,0.2); }
+
+/* GRID LAYOUTS */
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.grid-4 { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:24px; }
+
+/* ══════════════ OWNER PROFILE ══════════════ */
+.owner-scene {
+  padding:80px 3rem;
+  background:linear-gradient(135deg,var(--ink),var(--deep));
+  position:relative; overflow:hidden;
+}
+.owner-scene::before {
+  content:''; position:absolute; top:-200px; right:-200px;
+  width:600px; height:600px;
+  background:radial-gradient(circle,rgba(200,169,75,0.04) 0%,transparent 70%);
+}
+.owner-grid { display:grid; grid-template-columns:320px 1fr; gap:50px; align-items:center; }
+
+.owner-card-3d {
+  position:relative;
+  transform-style:preserve-3d;
+  cursor:pointer;
+}
+.owner-card-front, .owner-card-back {
+  border-radius:24px; overflow:hidden;
+  backface-visibility:hidden;
+  transition:transform 0.7s cubic-bezier(.77,0,.175,1);
+}
+.owner-card-front {
+  background:linear-gradient(145deg,var(--mid),var(--steel));
+  border:1px solid var(--border);
+  box-shadow:var(--shadow3d);
+  transform:perspective(1000px) rotateY(0deg);
+  padding:0;
+}
+.owner-card-back {
+  position:absolute; inset:0;
+  background:linear-gradient(145deg,var(--steel),var(--mid));
+  border:1px solid var(--border);
+  box-shadow:var(--shadow3d);
+  transform:perspective(1000px) rotateY(180deg);
+  padding:28px; display:flex; flex-direction:column; justify-content:center;
+  backface-visibility:hidden;
+}
+.owner-card-3d:hover .owner-card-front { transform:perspective(1000px) rotateY(-180deg); }
+.owner-card-3d:hover .owner-card-back  { transform:perspective(1000px) rotateY(0deg); }
+
+.owner-card-img-area {
+  height:160px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex; align-items:flex-end; justify-content:center;
+  position:relative;
+}
+.owner-card-img-area::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg,transparent 40%,var(--mid) 100%);
+}
+.owner-initials-big {
+  font-family:'Cormorant Garamond',serif;
+  font-size:64px; font-weight:800; color:var(--ink);
+  opacity:0.4; position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-60%);
+}
+.owner-avatar-3d {
+  width:90px; height:90px; border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:4px solid var(--ink);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:800; color:var(--ink);
+  position:relative; z-index:2; margin-bottom:-20px;
+  box-shadow:0 8px 24px rgba(200,169,75,0.4);
+}
+.owner-card-body { padding:30px 24px 24px; text-align:center; }
+.owner-n { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; margin-bottom:4px; }
+.owner-t { color:var(--gold); font-size:11px; letter-spacing:2px; text-transform:uppercase; font-weight:500; margin-bottom:18px; }
+.owner-contact-item {
+  display:flex; align-items:center; gap:10px; padding:9px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06); font-size:13px; text-align:left;
+}
+.owner-contact-item:last-child { border:none; }
+.owner-contact-item i { color:var(--gold); width:14px; }
+.flip-hint { font-size:11px; color:rgba(255,255,255,0.3); margin-top:14px; text-align:center; display:flex; align-items:center; justify-content:center; gap:5px; }
+
+/* back side */
+.rera-badge {
+  background:rgba(200,169,75,0.1); border:1px solid var(--border);
+  border-radius:10px; padding:14px 16px; margin-bottom:16px; text-align:center;
+}
+.rera-badge .rera-label { color:var(--gold); font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+.rera-badge .rera-num { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:700; }
+.expertise-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.exp-chip {
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px; padding:8px 14px; font-size:12px; font-weight:500;
+  display:flex; align-items:center; gap:6px;
+}
+.exp-chip i { color:var(--gold); font-size:13px; }
+
+.owner-about-text { color:rgba(255,255,255,0.65); font-size:14px; line-height:1.9; }
+.owner-about-text strong { color:var(--gold); font-weight:600; }
+.owner-stat-pills { display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; }
+.o-pill {
+  background:rgba(200,169,75,0.08); border:1px solid var(--border);
+  border-radius:10px; padding:12px 18px; text-align:center; flex:1; min-width:100px;
+}
+.o-pill-num { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:800; color:var(--gold2); }
+.o-pill-lbl { font-size:11px; color:rgba(255,255,255,0.45); margin-top:2px; }
+
+/* ══════════════ SOCIAL ══════════════ */
+.social-3d-section {
+  padding:70px 3rem;
+  background:linear-gradient(135deg,var(--deep),var(--mid));
+  text-align:center; position:relative; overflow:hidden;
+}
+.social-3d-section::before {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:0.3;
+}
+.social-3d-title { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:700; margin-bottom:8px; }
+.social-3d-sub { color:rgba(255,255,255,0.4); font-size:14px; margin-bottom:40px; }
+.social-icons-row { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; }
+.soc-btn-3d {
+  display:flex; align-items:center; gap:14px;
+  padding:16px 32px; border-radius:14px; text-decoration:none;
+  font-weight:700; font-size:14px;
+  transform-style:preserve-3d;
+  transition:transform 0.2s, box-shadow 0.2s;
+  position:relative;
+}
+.soc-btn-3d::after {
+  content:''; position:absolute; bottom:-6px; left:8%; right:8%; height:8px;
+  background:rgba(0,0,0,0.5); border-radius:50%; filter:blur(6px);
+}
+.soc-btn-3d:hover { transform:translateY(-6px) perspective(400px) rotateX(6deg); }
+.soc-btn-3d i { font-size:22px; }
+.soc-ig { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:white; box-shadow:0 8px 24px rgba(220,39,67,0.35); }
+.soc-fb { background:#1877f2; color:white; box-shadow:0 8px 24px rgba(24,119,242,0.35); }
+.soc-wa { background:linear-gradient(135deg,#25d366,#128c7e); color:white; box-shadow:0 8px 24px rgba(37,211,102,0.35); }
+
+/* ══════════════ PAGE HEROES ══════════════ */
+.ph {
+  padding:56px 3rem 44px;
+  background:linear-gradient(135deg,var(--ink),var(--deep));
+  position:relative; overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.ph::before {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.ph-grid {
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(200,169,75,0.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(200,169,75,0.04) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.ph-inner { max-width:1200px; margin:0 auto; position:relative; z-index:1; }
+.ph h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(32px,5vw,52px); font-weight:800; }
+.ph h1 span { background:linear-gradient(135deg,var(--gold),var(--gold2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.ph p { color:rgba(255,255,255,0.45); font-size:14px; margin-top:8px; }
+
+/* ══════════════ CLIENTS ══════════════ */
+.cl-card {
+  background:linear-gradient(145deg,rgba(19,40,67,0.8),rgba(12,28,48,0.9));
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:20px; padding:28px; text-align:center;
+  transform-style:preserve-3d;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.cl-card:hover {
+  transform:perspective(600px) rotateX(5deg) translateY(-6px);
+  box-shadow:0 24px 48px rgba(0,0,0,0.5), 0 0 30px rgba(200,169,75,0.08);
+}
+.cl-avatar {
+  width:76px; height:76px; border-radius:50%; margin:0 auto 14px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:800; color:var(--white);
+  box-shadow:0 8px 24px rgba(0,0,0,0.4), 0 0 0 3px rgba(200,169,75,0.3);
+}
+.cl-name { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:700; margin-bottom:4px; }
+.cl-plot { color:var(--gold); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; margin-bottom:12px; }
+.cl-history { font-size:13px; color:rgba(255,255,255,0.55); line-height:1.7; margin-bottom:12px; }
+.cl-note {
+  background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);
+  border-radius:10px; padding:10px 14px;
+  font-size:12px; color:rgba(255,255,255,0.35); font-style:italic; text-align:left;
+}
+
+/* ══════════════ OWNER PANEL BAR ══════════════ */
+.owner-bar {
+  display:none; background:linear-gradient(90deg,var(--mid),var(--steel));
+  border:1px solid var(--border); border-radius:14px; padding:16px 22px;
+  margin-bottom:28px; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);
+}
+.owner-bar.visible { display:flex; }
+.ob-text { font-size:14px; color:rgba(255,255,255,0.8); display:flex; align-items:center; gap:8px; }
+.ob-text i { color:var(--gold); }
+.ob-text strong { color:var(--gold); }
+
+/* ══════════════ FILTERS ══════════════ */
+.filter-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:32px; }
+.fsel {
+  padding:9px 16px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px; color:var(--white); font-family:'Outfit',sans-serif; font-size:13px;
+  cursor:pointer; outline:none; transition:border-color 0.2s;
+  -webkit-appearance:none; appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c8a94b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center; padding-right:32px;
+}
+.fsel:focus { border-color:var(--border); background-color:rgba(255,255,255,0.08); }
+.fsel option { background:var(--deep); }
+
+/* ══════════════ LOGIN OVERLAY ══════════════ */
+.overlay {
+  display:none; position:fixed; inset:0; z-index:2000;
+  background:rgba(0,0,0,0.85); backdrop-filter:blur(12px);
+  align-items:center; justify-content:center;
+}
+.overlay.open { display:flex; }
+.login-panel {
+  background:linear-gradient(145deg,var(--mid),var(--steel));
+  border:1px solid var(--border); border-radius:24px;
+  padding:44px 40px; width:100%; max-width:420px; margin:0 16px;
+  box-shadow:var(--shadow3d);
+  position:relative; animation:floatUp 0.35s ease;
+  transform-style:preserve-3d;
+}
+.login-panel::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  border-radius:24px 24px 0 0;
+}
+@keyframes floatUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+.lp-close {
+  position:absolute; top:18px; right:18px;
+  width:34px; height:34px; border-radius:50%;
+  background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.6); cursor:pointer; font-size:14px;
+  display:flex; align-items:center; justify-content:center;
+  transition:background 0.2s;
+}
+.lp-close:hover { background:rgba(255,255,255,0.14); }
+.lp-icon {
+  width:60px; height:60px; border-radius:16px; margin:0 auto 20px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:800; color:var(--ink);
+  box-shadow:0 8px 24px rgba(200,169,75,0.4);
+}
+.lp-title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; text-align:center; margin-bottom:4px; }
+.lp-sub { text-align:center; color:rgba(255,255,255,0.4); font-size:13px; margin-bottom:30px; }
+.fg { margin-bottom:18px; }
+.fl { font-size:11px; font-weight:600; letter-spacing:1px; color:rgba(255,255,255,0.5); text-transform:uppercase; display:block; margin-bottom:7px; }
+.fi {
+  width:100%; padding:12px 16px;
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px; color:var(--white); font-family:'Outfit',sans-serif; font-size:14px;
+  outline:none; transition:border-color 0.2s, background 0.2s;
+}
+.fi:focus { border-color:var(--border); background:rgba(255,255,255,0.08); }
+.login-err { color:#ff7070; font-size:12px; margin-top:-10px; margin-bottom:14px; display:none; }
+.login-err.show { display:block; }
+.lp-hint { text-align:center; font-size:11px; color:rgba(255,255,255,0.25); margin-top:14px; }
+
+/* ══════════════ PROPERTY MODAL ══════════════ */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:2000;
+  background:rgba(0,0,0,0.85); backdrop-filter:blur(12px);
+  align-items:flex-start; justify-content:center;
+  padding:88px 16px 40px; overflow-y:auto;
+}
+.modal-overlay.open { display:flex; }
+.modal-panel {
+  background:linear-gradient(145deg,var(--mid),var(--deep));
+  border:1px solid var(--border); border-radius:24px;
+  padding:36px; width:100%; max-width:620px;
+  box-shadow:var(--shadow3d);
+  position:relative; animation:floatUp 0.3s ease;
+}
+.modal-panel::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent); border-radius:24px 24px 0 0;
+}
+.modal-title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; margin-bottom:24px; }
+.form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.fsel-full, .fi-full {
+  width:100%; padding:12px 16px;
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px; color:var(--white); font-family:'Outfit',sans-serif; font-size:14px;
+  outline:none; transition:border-color 0.2s;
+}
+.fsel-full { -webkit-appearance:none; appearance:none; cursor:pointer; }
+.fsel-full option { background:var(--deep); }
+.fi-full:focus, .fsel-full:focus { border-color:var(--border); }
+.fta-full {
+  width:100%; padding:12px 16px; min-height:80px;
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+  border-radius:10px; color:var(--white); font-family:'Outfit',sans-serif; font-size:14px;
+  outline:none; resize:vertical; transition:border-color 0.2s;
+}
+.fta-full:focus { border-color:var(--border); }
+.upload-zone {
+  border:2px dashed rgba(200,169,75,0.3); border-radius:12px; padding:24px;
+  text-align:center; cursor:pointer; position:relative; transition:all 0.2s;
+}
+.upload-zone:hover { border-color:var(--gold); background:rgba(200,169,75,0.04); }
+.upload-zone input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.upload-zone i { font-size:30px; color:var(--gold); margin-bottom:8px; opacity:0.7; }
+.upload-zone p { font-size:13px; color:rgba(255,255,255,0.4); }
+.feat-check-list { display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+.fc { display:flex; align-items:center; gap:7px; font-size:13px; color:rgba(255,255,255,0.7); cursor:pointer; }
+.fc input { accent-color:var(--gold); width:14px; height:14px; }
+
+/* ══════════════ TOAST ══════════════ */
+.toast3d {
+  position:fixed; bottom:28px; right:28px; z-index:9999;
+  background:linear-gradient(135deg,var(--mid),var(--steel));
+  border:1px solid var(--border); border-radius:14px;
+  padding:14px 20px; display:flex; align-items:center; gap:12px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.6);
+  transform:translateY(80px) scale(0.9); opacity:0;
+  transition:all 0.35s cubic-bezier(.22,.68,0,1.2);
+  font-size:14px; font-weight:500;
+}
+.toast3d.show { transform:none; opacity:1; }
+.toast3d i { color:var(--gold); font-size:18px; }
+
+/* ══════════════ SOLD BANNER ══════════════ */
+.sold-banner3d {
+  background:linear-gradient(90deg,rgba(160,30,30,0.2),rgba(160,30,30,0.08));
+  border:1px solid rgba(200,50,50,0.3); border-radius:12px;
+  padding:14px 18px; display:flex; align-items:center; gap:10px;
+  margin-bottom:28px; font-size:14px; color:rgba(255,150,150,0.9);
+}
+
+/* ══════════════ OWNER BADGE ══════════════ */
+.owner-badge3d {
+  display:none; position:fixed; bottom:28px; left:28px; z-index:999;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--ink); padding:11px 20px; border-radius:12px;
+  font-size:13px; font-weight:700; cursor:pointer;
+  align-items:center; gap:8px;
+  box-shadow:0 8px 24px rgba(200,169,75,0.4), 0 3px 0 #8a6a20;
+  transform-style:preserve-3d; transition:transform 0.15s;
+}
+.owner-badge3d:hover { transform:translateY(-2px); }
+.owner-badge3d.visible { display:flex; }
+
+/* WA FLOAT */
+.wa-float {
+  position:fixed; bottom:90px; right:28px; z-index:998;
+  width:54px; height:54px; border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:white; font-size:28px;
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none;
+  box-shadow:0 8px 20px rgba(37,211,102,0.45);
+  transition:transform 0.2s;
+}
+.wa-float:hover { transform:scale(1.1) rotate(-5deg); }
+
+/* EMPTY STATE */
+.empty3d {
+  text-align:center; padding:72px 20px;
+  grid-column:1/-1;
+}
+.empty3d i { font-size:52px; color:rgba(200,169,75,0.15); margin-bottom:16px; display:block; }
+.empty3d h3 { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:700; margin-bottom:6px; opacity:0.6; }
+.empty3d p { font-size:14px; color:rgba(255,255,255,0.3); }
+
+.divider3d {
+  height:1px; margin:0;
+  background:linear-gradient(90deg,transparent,rgba(200,169,75,0.2),transparent);
+}
+
+/* MOBILE */
+@media(max-width:900px) {
+  .stats-row { grid-template-columns:repeat(2,1fr); }
+  .grid-3 { grid-template-columns:1fr 1fr; }
+  .srv-map-grid { grid-template-columns:1fr; }
+  .owner-grid { grid-template-columns:1fr; }
+  .owner-card-3d { max-width:320px; margin:0 auto; }
+}
+@media(max-width:640px) {
+  .hamburger { display:flex; }
+  .nav-links {
+    position:fixed; top:68px; left:0; right:0;
+    background:rgba(7,17,31,0.98); flex-direction:column; padding:12px;
+    display:none; border-bottom:1px solid var(--border); z-index:999;
+  }
+  .nav-links.open { display:flex; }
+  .grid-3, .grid-4 { grid-template-columns:1fr; }
+  .form-row-2 { grid-template-columns:1fr; }
+  .stats-row { grid-template-columns:1fr 1fr; }
+  .hero-content { flex-direction:column; }
+  .hero-right { display:none; }
+  body { cursor:auto; }
+  .cursor { display:none; }
+  .navbar { padding:0 1.2rem; }
+  .section-3d, .stats-belt, .owner-scene, .social-3d-section { padding:60px 1.2rem; }
+  .ph { padding:44px 1.2rem 32px; }
+  .page-content { padding:32px 1.2rem; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+.au { animation:fadeUp 0.5s ease forwards; }
+.au1 { animation-delay:0.05s; opacity:0; }
+.au2 { animation-delay:0.12s; opacity:0; }
+.au3 { animation-delay:0.19s; opacity:0; }
+.au4 { animation-delay:0.26s; opacity:0; }
+
+.page-content { padding:40px 3rem; max-width:1200px; margin:0 auto; }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor">
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast3d" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<!-- OWNER BADGE -->
+<div class="owner-badge3d" id="ownerBadge" onclick="ownerLogout()">
+  <i class="fas fa-crown"></i> Owner Mode · Logout
+</div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/918329889240" target="_blank" class="wa-float" title="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="nav-brand" onclick="showPage('home')">
+    <div class="nav-cube">
+      <div class="cube-face face-front">I</div>
+      <div class="cube-face face-back">D</div>
+      <div class="cube-face face-left">L</div>
+      <div class="cube-face face-right">I</div>
+      <div class="cube-face face-top">G</div>
+      <div class="cube-face face-bottom">C</div>
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">IDL Group</div>
+      <div class="brand-since">Since 2000 · Nagpur</div>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home');closeMenu()" class="active" id="nav-home">Dashboard</a></li>
+    <li><a onclick="showPage('plots');closeMenu()" id="nav-plots">Available Plots</a></li>
+    <li><a onclick="showPage('sold');closeMenu()" id="nav-sold">Sold-Out</a></li>
+    <li><a onclick="showPage('clients');closeMenu()" id="nav-clients">Clients</a></li>
+    <li><a onclick="toggleLogin()" class="nav-login-btn" id="nav-login"><i class="fas fa-lock" style="font-size:11px;margin-right:5px"></i>Owner Login</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════
+     HOME PAGE
+══════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero-3d">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-left au au1">
+        <div class="hero-eyebrow">Premium Real Estate · Nagpur</div>
+        <h1 class="hero-title">
+          <span class="line1">IDL Group of</span>
+          <span class="line2">Company</span>
+        </h1>
+        <p class="hero-subtitle">25+ years of excellence delivering trusted, transparent property transactions across Nagpur and Maharashtra. 200+ expert executives at your service.</p>
+        <div class="hero-cta">
+          <button class="btn-3d btn-gold-3d" onclick="showPage('plots')"><i class="fas fa-search"></i> &nbsp;Browse Properties</button>
+          <a href="https://wa.me/918329889240" target="_blank" class="btn-3d btn-ghost-3d" style="text-decoration:none;color:white"><i class="fab fa-whatsapp"></i> &nbsp;Chat With Us</a>
+        </div>
+      </div>
+      <div class="hero-right au au2">
+        <div class="hero-card-3d">
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-building"></i></div>
+            <div><div class="info-label">Company</div><div class="info-val">IDL Group & RAH Corporation</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <div><div class="info-label">Email</div><div class="info-val">idlbuildcon21@gmail.com</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-phone"></i></div>
+            <div><div class="info-label">Call Us</div><div class="info-val">+91 83298 89240</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-clock"></i></div>
+            <div><div class="info-label">Working Hours</div><div class="info-val">Mon–Sat: 9:00 AM – 7:00 PM</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div><div class="info-label">Address</div><div class="info-val">Opp. Unthkhana Gate, Medical Square, Nagpur</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-belt">
+    <div class="stats-inner">
+      <div class="stats-label">Our Track Record</div>
+      <div class="stats-heading">Company Overview</div>
+      <div class="stats-row">
+        <div class="stat-3d au au1">
+          <div class="stat-ico"><i class="fas fa-award"></i></div>
+          <div class="stat-num">25<span class="stat-unit">+</span></div>
+          <div class="stat-lbl">Years of Excellence</div>
+        </div>
+        <div class="stat-3d au au2">
+          <div class="stat-ico"><i class="fas fa-users"></i></div>
+          <div class="stat-num" id="clientCount">0<span class="stat-unit">+</span></div>
+          <div class="stat-lbl">Happy Clients</div>
+        </div>
+        <div class="stat-3d au au3">
+          <div class="stat-ico"><i class="fas fa-user-tie"></i></div>
+          <div class="stat-num">200<span class="stat-unit">+</span></div>
+          <div class="stat-lbl">Expert Executives</div>
+        </div>
+        <div class="stat-3d au au4">
+          <div class="stat-ico"><i class="fas fa-city"></i></div>
+          <div class="stat-num" id="projCount">0<span class="stat-unit">+</span></div>
+          <div class="stat-lbl">Projects Completed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES + MAP -->
+  <div class="section-3d dark-bg">
+    <div class="s-inner">
+      <div class="section-eyebrow">What We Offer</div>
+      <div class="section-h">Premium Real Estate<br>Services</div>
+      <div class="srv-map-grid">
+        <div>
+          <div class="srv-item">
+            <div class="srv-ico-wrap"><i class="fas fa-home"></i></div>
+            <div><div class="srv-title">Property Buying</div><div class="srv-desc">Find your dream property with expert guidance. Daily site visits. Zero interest EMI options available.</div></div>
+          </div>
+          <div class="srv-item">
+            <div class="srv-ico-wrap"><i class="fas fa-tags"></i></div>
+            <div><div class="srv-title">Property Selling</div><div class="srv-desc">Maximize value with our 200+ executive network across Nagpur. Fast, transparent transactions.</div></div>
+          </div>
+          <div class="srv-item">
+            <div class="srv-ico-wrap"><i class="fas fa-chart-line"></i></div>
+            <div><div class="srv-title">Investment Consulting</div><div class="srv-desc">Smart strategies for your goals. Bank financed properties with easy paperwork and best rates.</div></div>
+          </div>
+          <div class="srv-item">
+            <div class="srv-ico-wrap"><i class="fas fa-car"></i></div>
+            <div><div class="srv-title">Daily Site Visits</div><div class="srv-desc">We personally escort you to plot sites every day. Honest, no hidden costs, full transparency.</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="map-3d-wrap">
+            <div class="map-top-bar">
+              <div class="map-dot map-dot-r"></div>
+              <div class="map-dot map-dot-y"></div>
+              <div class="map-dot map-dot-g"></div>
+              <div class="map-location-txt"><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Opp. Unthkhana Gate, Medical Square, Nagpur</div>
+            </div>
+            <div class="map-iframe-box">
+              <iframe src="https://maps.google.com/maps?q=Unthkhana+Gate+Medical+Square+Nagpur&output=embed" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <a href="https://maps.app.goo.gl/8MwWKLdFR3jLBEqv6" target="_blank" class="map-open-link"><i class="fas fa-external-link-alt"></i> Open Full Map in Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider3d"></div>
+
+  <!-- RECENT PROPERTIES -->
+  <div class="section-3d" style="background:var(--ink)">
+    <div class="s-inner">
+      <div class="section-eyebrow">Latest Listings</div>
+      <div class="section-h" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:32px">
+        Recent Properties
+        <button class="btn-3d btn-ghost-3d" style="font-size:13px;padding:10px 20px" onclick="showPage('plots')">View All <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="grid-3" id="recentProps"></div>
+    </div>
+  </div>
+
+  <!-- OWNER PROFILE -->
+  <div class="owner-scene">
+    <div class="s-inner" style="max-width:1200px;margin:0 auto">
+      <div class="section-eyebrow">Meet the Expert</div>
+      <div class="section-h">Owner Profile</div>
+      <div class="owner-grid">
+        <div class="owner-card-3d" id="ownerCard3d">
+          <!-- FRONT -->
+          <div class="owner-card-front">
+            <div class="owner-card-img-area">
+              <div class="owner-initials-big">MG</div>
+              <div class="owner-avatar-3d">M</div>
+            </div>
+            <div class="owner-card-body">
+              <div class="owner-n">Mahesh Gupta</div>
+              <div class="owner-t">Co-Director · IDL Buildcon</div>
+              <div class="owner-contact-item"><i class="fas fa-phone"></i> +91 83298 89240</div>
+              <div class="owner-contact-item"><i class="fas fa-envelope"></i> mg3583105@gmail.com</div>
+              <div class="owner-contact-item"><i class="fas fa-shield-alt"></i> RERA: A50500046925</div>
+              <div class="flip-hint"><i class="fas fa-sync-alt"></i> Hover to see expertise</div>
+            </div>
+          </div>
+          <!-- BACK -->
+          <div class="owner-card-back">
+            <div class="rera-badge">
+              <div class="rera-label"><i class="fas fa-certificate"></i> RERA Certified</div>
+              <div class="rera-num">A50500046925</div>
+            </div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:12px">6+ years experience · 100+ deals closed. Specializing in Nagpur's premium real estate market.</div>
+            <div class="expertise-chips">
+              <div class="exp-chip"><i class="fas fa-home"></i> Residential</div>
+              <div class="exp-chip"><i class="fas fa-store"></i> Commercial</div>
+              <div class="exp-chip"><i class="fas fa-chart-line"></i> Investment</div>
+              <div class="exp-chip"><i class="fas fa-handshake"></i> Buy & Sell</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="owner-about-text">With over <strong>6+ years of experience</strong> in the real estate industry, Mahesh Gupta has successfully closed <strong>100+ deals</strong>, delivering trusted and result-driven services to clients across Nagpur and Maharashtra.</p>
+          <br>
+          <p class="owner-about-text">He believes in <strong>honesty, transparency, and long-term relationships</strong> — ensuring every client gets the best value for their investment. His approach combines deep market expertise with highly personalized service that goes beyond a simple transaction.</p>
+          <div class="owner-stat-pills">
+            <div class="o-pill"><div class="o-pill-num">6+</div><div class="o-pill-lbl">Years Experience</div></div>
+            <div class="o-pill"><div class="o-pill-num">100+</div><div class="o-pill-lbl">Deals Closed</div></div>
+            <div class="o-pill"><div class="o-pill-num">0%</div><div class="o-pill-lbl">EMI Interest</div></div>
+            <div class="o-pill"><div class="o-pill-num">25+</div><div class="o-pill-lbl">Yrs Company Age</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="social-3d-section">
+    <div class="social-3d-title">Connect With Us</div>
+    <div class="social-3d-sub">Stay updated on the latest listings and real estate trends</div>
+    <div class="social-icons-row">
+      <a href="https://www.instagram.com/maheshgupta1648" target="_blank" class="soc-btn-3d soc-ig"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="https://www.facebook.com/share/1Hg11Bx4RD/" target="_blank" class="soc-btn-3d soc-fb"><i class="fab fa-facebook"></i> Facebook</a>
+      <a href="https://wa.me/918329889240" target="_blank" class="soc-btn-3d soc-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+    <div style="margin-top:40px;color:rgba(255,255,255,0.18);font-size:12px">© 2025 IDL Group Of Company · RAH Corporation · All Rights Reserved</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     AVAILABLE PLOTS PAGE
+══════════════════════════════ -->
+<div id="page-plots" class="page">
+  <div class="ph">
+    <div class="ph-grid"></div>
+    <div class="ph-inner">
+      <div class="section-eyebrow">Browse Listings</div>
+      <h1><span>Available</span> Properties</h1>
+      <p>Curated collection of premium plots, flats, villas & commercial spaces</p>
+    </div>
+  </div>
+  <div class="page-content">
+    <div class="owner-bar" id="ownerBar">
+      <div class="ob-text"><i class="fas fa-crown"></i> <strong>Owner Mode Active</strong> — Manage listings below</div>
+      <button class="btn-3d btn-gold-3d" style="font-size:13px;padding:10px 22px" onclick="openAddModal()"><i class="fas fa-plus"></i> &nbsp;Add Property</button>
+    </div>
+    <div class="filter-row">
+      <select class="fsel" id="filterType" onchange="renderPlots()">
+        <option value="">All Types</option>
+        <option value="Flat">Flat</option><option value="Villa">Villa</option>
+        <option value="Plot">Plot</option><option value="Commercial">Commercial</option>
+      </select>
+      <select class="fsel" id="filterStatus" onchange="renderPlots()">
+        <option value="">All Status</option>
+        <option value="Ready to Move">Ready to Move</option>
+        <option value="Under Construction">Under Construction</option>
+      </select>
+      <select class="fsel" id="filterSort" onchange="renderPlots()">
+        <option value="newest">Newest First</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+    <div class="grid-4" id="plotsGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SOLD-OUT PAGE
+══════════════════════════════ -->
+<div id="page-sold" class="page">
+  <div class="ph" style="background:linear-gradient(135deg,#1a0505,#2d0a0a)">
+    <div class="ph-grid"></div>
+    <div class="ph-inner">
+      <div class="section-eyebrow" style="color:#ff9090">Closed Deals</div>
+      <h1><span style="background:linear-gradient(135deg,#ff7070,#ff4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Sold-Out</span> Properties</h1>
+      <p>Testament to our trusted service and successful transactions</p>
+    </div>
+  </div>
+  <div class="page-content">
+    <div class="sold-banner3d"><i class="fas fa-check-circle"></i> These properties have been successfully closed. Contact us for similar available listings!</div>
+    <div class="owner-bar" id="ownerBarSold" style="margin-bottom:24px">
+      <div class="ob-text"><i class="fas fa-crown"></i> <strong>Owner Mode</strong> — You can remove sold entries</div>
+    </div>
+    <div class="grid-4" id="soldGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     CLIENTS PAGE
+══════════════════════════════ -->
+<div id="page-clients" class="page">
+  <div class="ph" style="background:linear-gradient(135deg,#021a0c,#03280f)">
+    <div class="ph-grid"></div>
+    <div class="ph-inner">
+      <div class="section-eyebrow" style="color:#80e8a0">Our Clients</div>
+      <h1><span style="background:linear-gradient(135deg,#5de88a,#28d366);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Client</span> Details</h1>
+      <p>Our trusted clients who chose IDL Group for their property needs</p>
+    </div>
+  </div>
+  <div class="page-content">
+    <div class="grid-4" id="clientsGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div class="overlay" id="loginOverlay">
+  <div class="login-panel">
+    <button class="lp-close" onclick="toggleLogin()"><i class="fas fa-times"></i></button>
+    <div class="lp-icon">I</div>
+    <div class="lp-title">Owner Login</div>
+    <div class="lp-sub">Secure access to the owner dashboard</div>
+    <div class="fg">
+      <label class="fl">Phone Number</label>
+      <input type="tel" class="fi" id="loginPhone" placeholder="+91 XXXXX XXXXX">
+    </div>
+    <div class="fg">
+      <label class="fl">Password</label>
+      <input type="password" class="fi" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="login-err" id="loginErr">Invalid credentials. Please try again.</div>
+    <button class="btn-3d btn-gold-3d" style="width:100%;font-size:14px;padding:14px" onclick="doLogin()">Login to Dashboard</button>
+    <div class="lp-hint">Demo → Phone: 8329889240 &nbsp;|&nbsp; Password: idl2024</div>
+  </div>
+</div>
+
+<!-- ══════════════ PROPERTY MODAL ══════════════ -->
+<div class="modal-overlay" id="propModal">
+  <div class="modal-panel">
+    <button class="lp-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-title" id="modalTitle">Add New Property</div>
+    <input type="hidden" id="editId">
+    <div class="fg">
+      <label class="fl">Upload Photos / Videos</label>
+      <div class="upload-zone">
+        <input type="file" id="imgUpload" accept="image/*,video/*" multiple onchange="handleUpload(event)">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>Click to upload photos or videos<br><small style="opacity:0.6">JPG, PNG, MP4 accepted</small></p>
+      </div>
+      <div id="previewArea" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+    </div>
+    <div class="form-row-2">
+      <div class="fg">
+        <label class="fl">Property Name</label>
+        <input class="fi-full" id="pName" placeholder="e.g. Green Valley Villa">
+      </div>
+      <div class="fg">
+        <label class="fl">Type</label>
+        <select class="fsel-full" id="pType"><option>Flat</option><option>Villa</option><option>Plot</option><option>Commercial</option></select>
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="fg">
+        <label class="fl">Location</label>
+        <input class="fi-full" id="pLoc" placeholder="e.g. Wardha Road, Nagpur">
+      </div>
+      <div class="fg">
+        <label class="fl">Size</label>
+        <input class="fi-full" id="pSize" placeholder="e.g. 1200 sq ft">
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="fg">
+        <label class="fl">Price</label>
+        <input class="fi-full" id="pPrice" placeholder="e.g. ₹45 Lakhs">
+      </div>
+      <div class="fg">
+        <label class="fl">Status</label>
+        <select class="fsel-full" id="pStatus"><option>Ready to Move</option><option>Under Construction</option></select>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl">Features</label>
+      <div class="feat-check-list">
+        <label class="fc"><input type="checkbox" value="Parking"> Parking</label>
+        <label class="fc"><input type="checkbox" value="Gym"> Gym</label>
+        <label class="fc"><input type="checkbox" value="Pool"> Pool</label>
+        <label class="fc"><input type="checkbox" value="Security"> Security</label>
+        <label class="fc"><input type="checkbox" value="Power Backup"> Power Backup</label>
+        <label class="fc"><input type="checkbox" value="Lift"> Lift</label>
+        <label class="fc"><input type="checkbox" value="Garden"> Garden</label>
+        <label class="fc"><input type="checkbox" value="CCTV"> CCTV</label>
+        <label class="fc"><input type="checkbox" value="Club House"> Club House</label>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl">Description</label>
+      <textarea class="fta-full" id="pDesc" placeholder="Brief property description..."></textarea>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:8px">
+      <button class="btn-3d btn-gold-3d" onclick="saveProp()" style="flex:1;font-size:14px;padding:13px">Save Property</button>
+      <button class="btn-3d btn-ghost-3d" onclick="closeModal()" style="font-size:14px;padding:13px">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CURSOR ──────────────────────────────────
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+(function animate(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animate);
+})();
+document.querySelectorAll('a,button,.prop-card-3d,.stat-3d,.srv-item,.soc-btn-3d').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ ring.style.width='56px'; ring.style.height='56px'; ring.style.borderColor='rgba(200,169,75,0.9)'; });
+  el.addEventListener('mouseleave',()=>{ ring.style.width='36px'; ring.style.height='36px'; ring.style.borderColor='rgba(200,169,75,0.6)'; });
+});
+
+// ── DATA ────────────────────────────────────
+let isOwner = false;
+let nextId = 10;
+const COLORS = ['#1e3a5f','#145a32','#7b241c','#512e5f','#0d6b3a','#c9a84c','#1a5276'];
+const CL_BG = ['linear-gradient(135deg,#0a1628,#1e3a5f)','linear-gradient(135deg,#145a32,#1e8449)','linear-gradient(135deg,#7b241c,#c0392b)','linear-gradient(135deg,#512e5f,#8e44ad)','linear-gradient(135deg,#1a5276,#2980b9)','linear-gradient(135deg,#784212,#ca6f1e)'];
+
+let props = [
+  { id:1, name:"Prestige Green Valley Villa", type:"Villa", loc:"Wardha Road, Nagpur", size:"2400 sq ft", price:"₹85 Lakhs", status:"Ready to Move", feats:["Parking","Gym","Pool","Security","Garden"], desc:"Luxurious 3BHK villa with panoramic views and modern amenities.", color:"#1e3a5f", sold:false, at:Date.now()-10000 },
+  { id:2, name:"IDL Heights Apartment", type:"Flat", loc:"Manish Nagar, Nagpur", size:"1150 sq ft", price:"₹38 Lakhs", status:"Ready to Move", feats:["Parking","Lift","Security","Power Backup","CCTV"], desc:"Spacious 2BHK in a prime locality. All modern facilities included.", color:"#145a32", sold:false, at:Date.now()-8000 },
+  { id:3, name:"Smart Commercial Hub", type:"Commercial", loc:"Ring Road, Nagpur", size:"850 sq ft", price:"₹55 Lakhs", status:"Under Construction", feats:["Parking","CCTV","Power Backup","Lift"], desc:"Prime commercial space in a high-footfall area. Great investment.", color:"#7b241c", sold:false, at:Date.now()-6000 },
+  { id:4, name:"Sunrise Plot Sector-7", type:"Plot", loc:"Katol Road, Nagpur", size:"1800 sq yards", price:"₹22 Lakhs", status:"Ready to Move", feats:["Parking","Security","Garden"], desc:"Clear title DTCP approved plot in fast developing area.", color:"#512e5f", sold:false, at:Date.now()-4000 },
+  { id:5, name:"RAH Residency Tower", type:"Flat", loc:"Sadar, Nagpur", size:"980 sq ft", price:"₹32 Lakhs", status:"Under Construction", feats:["Parking","Lift","Gym","Club House"], desc:"Premium under-construction project with early-bird pricing.", color:"#0d6b3a", sold:false, at:Date.now()-2000 },
+  { id:6, name:"Heritage Bungalow", type:"Villa", loc:"Civil Lines, Nagpur", size:"3200 sq ft", price:"₹1.2 Cr", status:"Ready to Move", feats:["Parking","Garden","Security","CCTV","Power Backup"], desc:"Classic bungalow in prestigious Civil Lines area.", color:"#784212", sold:true, at:Date.now()-50000 },
+  { id:7, name:"Metro View Flat 4B", type:"Flat", loc:"Dharampeth, Nagpur", size:"1050 sq ft", price:"₹42 Lakhs", status:"Ready to Move", feats:["Parking","Lift","Security"], desc:"Premium 2BHK near metro corridor.", color:"#1a5276", sold:true, at:Date.now()-60000 }
+];
+
+let clients = [
+  { id:1, name:"Rajesh Sharma", plot:"2BHK Flat – 1050 sq ft", history:"Bought Metro View Flat 4B in Civil Lines. Referred 2 clients to IDL.", note:"Very satisfied with purchase. Prefers email communication.", bg:0 },
+  { id:2, name:"Priya & Rohit Verma", plot:"Villa – 2400 sq ft", history:"Purchased Green Valley Villa, Wardha Road. EMI plan successfully availed.", note:"First-time homebuyers. Required assistance with bank loan processing.", bg:1 },
+  { id:3, name:"Anil Dubey", plot:"Commercial – 850 sq ft", history:"Invested in commercial space on Ring Road. Repeat client – 2nd purchase.", note:"Actively looking for more commercial investment opportunities.", bg:2 },
+  { id:4, name:"Sunita Agarwal", plot:"Plot – 1800 sq yards", history:"Purchased Katol Road plot for future residential development project.", note:"Planning to build residential complex. Will reconnect in 2025.", bg:3 },
+  { id:5, name:"Mohammad Farouk", plot:"2BHK Flat – 1150 sq ft", history:"IDL Heights buyer. Referred by Rajesh Sharma. Quick process.", note:"Decision-maker. Prefers WhatsApp for all updates.", bg:4 },
+  { id:6, name:"Kavita & Suresh Joshi", plot:"3BHK Flat – 1350 sq ft", history:"Purchased via bank financing. Smooth documentation and process.", note:"Extremely happy with post-sale support and legal guidance.", bg:5 }
+];
+
+// ── TOAST ──────────────────────────────────
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ── RENDER CARD ─────────────────────────────
+function cardHTML(p, ownerBtns=false, isSold=false){
+  const tags=(p.feats||[]).slice(0,3).map(f=>`<span class="prop-tag">${f}</span>`).join('');
+  const imgInner = p.img
+    ? `<img src="${p.img}" alt="${p.name}">`
+    : `<div class="prop-img-placeholder-3d"><i class="fas fa-building"></i><span>${p.type.toUpperCase()}</span></div>`;
+  const sc = isSold?'s-sold':(p.status==='Ready to Move'?'s-avail':'s-cons');
+  const st = isSold?'SOLD':p.status;
+  let actions='';
+  if(ownerBtns && !isSold){
+    actions=`<div class="prop-actions-3d">
+      <button class="btn-sm-3d bsm-edit" onclick="editProp(${p.id})"><i class="fas fa-edit"></i> Edit</button>
+      <button class="btn-sm-3d bsm-sold" onclick="moveSold(${p.id})"><i class="fas fa-check"></i> Sold</button>
+      <button class="btn-sm-3d bsm-del" onclick="delProp(${p.id})"><i class="fas fa-trash"></i></button>
+    </div>`;
+  } else if(ownerBtns && isSold){
+    actions=`<div class="prop-actions-3d"><button class="btn-sm-3d bsm-del" onclick="delSold(${p.id})"><i class="fas fa-trash"></i> Remove Entry</button></div>`;
+  }
+  return `<div class="prop-card-3d">
+    <div class="prop-img-3d" style="background:${p.color||'#1e3a5f'}">
+      ${imgInner}
+      <div class="prop-overlay"></div>
+      <span class="prop-badge">${p.type}</span>
+      <span class="prop-status-badge ${sc}">${st}</span>
+    </div>
+    <div class="prop-body-3d">
+      <div class="prop-name-3d">${p.name}</div>
+      <div class="prop-loc-3d"><i class="fas fa-map-marker-alt"></i>${p.loc}</div>
+      <div class="prop-price-3d">${p.price}<span class="prop-size-3d">· ${p.size}</span></div>
+      <div class="prop-tags">${tags}</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.35);line-height:1.6">${p.desc||''}</div>
+    </div>
+    ${actions}
+  </div>`;
+}
+
+function renderRecent(){
+  const avail=props.filter(p=>!p.sold).slice(-3).reverse();
+  document.getElementById('recentProps').innerHTML=avail.map(p=>cardHTML(p,false)).join('');
+}
+function renderPlots(){
+  const tf=document.getElementById('filterType').value;
+  const sf=document.getElementById('filterStatus').value;
+  const so=document.getElementById('filterSort').value;
+  let list=props.filter(p=>!p.sold);
+  if(tf) list=list.filter(p=>p.type===tf);
+  if(sf) list=list.filter(p=>p.status===sf);
+  if(so==='newest') list.sort((a,b)=>b.at-a.at);
+  else if(so==='price-asc') list.sort((a,b)=>parseFloat(a.price.replace(/[^\d.]/g,''))-parseFloat(b.price.replace(/[^\d.]/g,'')));
+  else list.sort((a,b)=>parseFloat(b.price.replace(/[^\d.]/g,''))-parseFloat(a.price.replace(/[^\d.]/g,'')));
+  const g=document.getElementById('plotsGrid');
+  g.innerHTML=list.length?list.map(p=>cardHTML(p,isOwner,false)).join(''):
+    `<div class="empty3d"><i class="fas fa-home"></i><h3>No Properties Found</h3><p>Try adjusting your filters</p></div>`;
+}
+function renderSold(){
+  const list=props.filter(p=>p.sold);
+  const g=document.getElementById('soldGrid');
+  g.innerHTML=list.length?list.map(p=>cardHTML(p,isOwner,true)).join(''):
+    `<div class="empty3d"><i class="fas fa-check-circle"></i><h3>No Sold Properties Yet</h3><p>Sold properties appear here</p></div>`;
+}
+function renderClients(){
+  document.getElementById('clientsGrid').innerHTML=clients.map(c=>{
+    const ini=c.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    return `<div class="cl-card">
+      <div class="cl-avatar" style="background:${CL_BG[c.bg%CL_BG.length]}">${ini}</div>
+      <div class="cl-name">${c.name}</div>
+      <div class="cl-plot"><i class="fas fa-home"></i> ${c.plot}</div>
+      <div class="cl-history">${c.history}</div>
+      <div class="cl-note"><i class="fas fa-sticky-note"></i> ${c.note}</div>
+    </div>`;
+  }).join('');
+}
+function updateStats(){
+  document.getElementById('clientCount').innerHTML=clients.length+'<span class="stat-unit">+</span>';
+  document.getElementById('projCount').innerHTML=props.length+'<span class="stat-unit">+</span>';
+}
+
+// ── NAV ──────────────────────────────────────
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='plots') renderPlots();
+  if(name==='sold') renderSold();
+  if(name==='clients') renderClients();
+  if(name==='home'){ renderRecent(); updateStats(); }
+}
+function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+function closeMenu(){ document.getElementById('navLinks').classList.remove('open'); }
+
+// ── LOGIN ─────────────────────────────────────
+function toggleLogin(){
+  if(isOwner){ ownerLogout(); return; }
+  document.getElementById('loginOverlay').classList.toggle('open');
+  document.getElementById('loginErr').classList.remove('show');
+}
+function doLogin(){
+  const ph=document.getElementById('loginPhone').value.trim().replace(/\D/g,'').slice(-10);
+  const ps=document.getElementById('loginPass').value.trim();
+  if(ph==='8329889240' && ps==='idl2024'){
+    isOwner=true;
+    document.getElementById('loginOverlay').classList.remove('open');
+    document.getElementById('nav-login').innerHTML='<i class="fas fa-crown" style="font-size:11px;margin-right:5px"></i>Owner ✓';
+    document.getElementById('ownerBadge').classList.add('visible');
+    document.querySelectorAll('.owner-bar').forEach(b=>b.classList.add('visible'));
+    toast('🎉 Welcome back! Owner mode activated.');
+    renderPlots(); renderSold(); renderRecent();
+  } else {
+    document.getElementById('loginErr').classList.add('show');
+  }
+}
+function ownerLogout(){
+  isOwner=false;
+  document.getElementById('nav-login').innerHTML='<i class="fas fa-lock" style="font-size:11px;margin-right:5px"></i>Owner Login';
+  document.getElementById('ownerBadge').classList.remove('visible');
+  document.querySelectorAll('.owner-bar').forEach(b=>b.classList.remove('visible'));
+  toast('Logged out successfully.');
+  renderPlots(); renderSold();
+}
+
+// ── PROPERTY CRUD ─────────────────────────────
+function openAddModal(){
+  document.getElementById('modalTitle').textContent='Add New Property';
+  document.getElementById('editId').value='';
+  ['pName','pLoc','pSize','pPrice','pDesc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pType').value='Flat';
+  document.getElementById('pStatus').value='Ready to Move';
+  document.getElementById('previewArea').innerHTML='';
+  document.querySelectorAll('.feat-check-list input').forEach(i=>i.checked=false);
+  window._img=null;
+  document.getElementById('propModal').classList.add('open');
+}
+function editProp(id){
+  const p=props.find(x=>x.id===id); if(!p) return;
+  document.getElementById('modalTitle').textContent='Edit Property';
+  document.getElementById('editId').value=id;
+  document.getElementById('pName').value=p.name;
+  document.getElementById('pLoc').value=p.loc;
+  document.getElementById('pSize').value=p.size;
+  document.getElementById('pPrice').value=p.price;
+  document.getElementById('pDesc').value=p.desc||'';
+  document.getElementById('pType').value=p.type;
+  document.getElementById('pStatus').value=p.status;
+  document.getElementById('previewArea').innerHTML=p.img?`<img src="${p.img}" style="height:56px;border-radius:8px;border:1px solid rgba(200,169,75,0.3)">`:'';
+  document.querySelectorAll('.feat-check-list input').forEach(i=>{ i.checked=(p.feats||[]).includes(i.value); });
+  window._img=p.img||null;
+  document.getElementById('propModal').classList.add('open');
+}
+function closeModal(){ document.getElementById('propModal').classList.remove('open'); }
+function handleUpload(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    window._img=ev.target.result;
+    document.getElementById('previewArea').innerHTML=`<img src="${ev.target.result}" style="height:56px;border-radius:8px;border:1px solid rgba(200,169,75,0.3)">`;
+  };
+  r.readAsDataURL(f);
+}
+function saveProp(){
+  const name=document.getElementById('pName').value.trim();
+  const loc=document.getElementById('pLoc').value.trim();
+  const size=document.getElementById('pSize').value.trim();
+  const price=document.getElementById('pPrice').value.trim();
+  if(!name||!loc||!size||!price){ toast('⚠ Please fill all required fields'); return; }
+  const feats=[...document.querySelectorAll('.feat-check-list input:checked')].map(i=>i.value);
+  const eid=document.getElementById('editId').value;
+  if(eid){
+    const idx=props.findIndex(p=>p.id==eid);
+    props[idx]={...props[idx],name,loc,size,price,type:document.getElementById('pType').value,status:document.getElementById('pStatus').value,desc:document.getElementById('pDesc').value,feats,img:window._img||props[idx].img};
+    toast('✅ Property updated!');
+  } else {
+    props.push({id:nextId++,name,loc,size,price,type:document.getElementById('pType').value,status:document.getElementById('pStatus').value,desc:document.getElementById('pDesc').value,feats,img:window._img||null,color:COLORS[Math.floor(Math.random()*COLORS.length)],sold:false,at:Date.now()});
+    toast('✅ Property added!');
+  }
+  window._img=null; closeModal();
+  renderPlots(); renderRecent(); updateStats();
+}
+function delProp(id){ if(!confirm('Delete this property?')) return; props=props.filter(p=>p.id!==id); renderPlots(); renderRecent(); updateStats(); toast('Property deleted.'); }
+function delSold(id){ if(!confirm('Remove this sold entry?')) return; props=props.filter(p=>p.id!==id); renderSold(); updateStats(); toast('Entry removed.'); }
+function moveSold(id){ const p=props.find(x=>x.id===id); if(!p) return; p.sold=true; renderPlots(); renderSold(); renderRecent(); toast(`"${p.name}" moved to Sold-Out!`); }
+
+// ── INIT ─────────────────────────────────────
+renderRecent(); renderClients(); updateStats();
+document.getElementById('loginOverlay').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('open'); });
+document.getElementById('propModal').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('open'); });
+</script>
+</body>
+</html>
